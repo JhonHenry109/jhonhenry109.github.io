@@ -5,121 +5,118 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>João Victor — Portfólio | Estudante de Engenharia da Computação</title>
-  <meta name="description" content="Portfólio de João Victor Silva de Lima, estudante de Engenharia da Computação (UNIVESP) com interesse em programação, inteligência artificial e automação. Conheça o JH Studio, o JH Bridge e o JH Diagnostics.">
+  <meta name="description" content="João Victor Silva de Lima, estudante de Engenharia da Computação na UNIVESP e autodidata. Conheça meus projetos de software, automação e audiovisual com IA.">
   <meta name="author" content="João Victor Silva de Lima">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a0d10">
+  <meta name="theme-color" content="#090a0b">
 
   <link rel="canonical" href="https://jhonhenry109.github.io/">
   <meta property="og:url" content="https://jhonhenry109.github.io/">
-  <meta property="og:image" content="https://jhonhenry109.github.io/assets/images/portfolio-preview.webp">
+  <meta property="og:image" content="https://jhonhenry109.github.io/assets/images/portfolio-jh.webp">
   <meta property="og:image:alt" content="Apresentação de João Victor no portfólio">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="João Victor — Portfólio">
   <meta property="og:title" content="João Victor — Portfólio | Estudante de Engenharia da Computação">
   <meta property="og:description" content="Estudante de Engenharia da Computação com interesse em programação, inteligência artificial e automação. Projetos de produção audiovisual, gestão financeira e diagnóstico de computadores.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
+  <link rel="stylesheet" href="css/system.css">
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Ativa os estilos que dependem de JavaScript. Se o main.js falhar, o conteúdo continua visível. -->
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/edition.css">
+  <script>document.documentElement.classList.add("enhance");</script>
+  <script defer src="data/site.js"></script>
+  <script defer src="js/system.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-  <!-- ============================== CABEÇALHO ============================== -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="#inicio" aria-label="João Victor — ir para o início">
-        <span class="brand__mark" aria-hidden="true">JV</span>
-        <span class="brand__name">João Victor</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu de navegação">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-        <ul class="site-nav__list">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#formacao">Formação</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="signature" href="#inicio" aria-label="João Victor, início"><svg viewBox="0 0 62 34" width="56" height="32" aria-hidden="true"><path fill="currentColor" d="M17 2h8l-4 20Q19 32 9 32H0l1.6-7H9q4 0 4.6-4ZM30 2h8l-2.3 11H46l2.3-11h8l-6.2 30h-8l2.5-12H34.3l-2.5 12h-8Z"/><path fill="#ff662c" d="M55 25h7l-1.4 7h-7z"/></svg></a>
+      <button hidden id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
       </nav>
+      <a class="hub" href="https://github.com/JhonHenry109" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.8-.25.8-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.79 0c2.21-1.5 3.17-1.19 3.17-1.19.64 1.59.24 2.77.12 3.06a4.48 4.48 0 0 1 1.19 3.1c0 4.43-2.69 5.4-5.26 5.69.42.36.79 1.06.79 2.14v3.17c0 .3.21.65.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- ============================== APRESENTAÇÃO ============================== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__intro">
-          <p class="kicker">Engenharia da Computação · UNIVESP</p>
-          <h1 id="hero-title">João Victor <span class="hero__surname">Silva de Lima</span></h1>
-          <p class="hero__lead">
-            Sou estudante de Engenharia da Computação com interesse em programação,
-            inteligência artificial e automação. Desenvolvo projetos pessoais de
-            software e produção audiovisual em colaboração com IA — e documento
-            cada etapa para entender, revisar e melhorar o que entrego.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#projetos">Ver projetos</a>
-            <a class="btn btn--ghost" href="#sobre">Sobre mim</a>
+    <section id="inicio" aria-labelledby="hero-title">
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="label">Engenharia da Computação</p>
+          <h1 id="hero-title">João Victor<br>Silva de Lima<span>.</span></h1>
+          <p class="lead">Estudo Engenharia da Computação na UNIVESP e sou autodidata. Crio software, automações e produções audiovisuais em colaboração com IA.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projetos">Ver projetos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg></a>
+            <a class="btn" href="#sobre">Sobre mim <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-3 3-5 8-5s8 2 8 5v2"/></svg></a>
           </div>
         </div>
-
-        <aside class="hero__card" aria-label="Resumo profissional">
-          <span class="hero__monogram" aria-hidden="true">JV</span>
-          <dl class="facts">
-            <div class="facts__row">
-              <dt>Formação</dt>
-              <dd>Engenharia da Computação — UNIVESP, em andamento</dd>
+        <figure class="chip">
+          <svg class="traces" aria-hidden="true" viewBox="0 0 700 600" fill="none">
+            <defs>
+              <g id="lines">
+                <path d="M320 325 196 253H137L30 191M317 330 188 255H80L15 217M341 310 162 206H94L32 170M349 299 161 191H120L46 148"/>
+                <path d="M242 311H146L70 355H4M295 323H192L94 380H50M255 360H186L43 443M220 337H173L36 416"/>
+                <path d="M200 266H169L99 306H6M272 363 99 463H42M181 170 44 91M223 414 62 508"/>
+                <g fill="currentColor" stroke="none"><circle cx="30" cy="191" r="3"/><circle cx="80" cy="255" r="3"/><circle cx="120" cy="191" r="2.5"/><circle cx="94" cy="380" r="3"/><circle cx="99" cy="463" r="3"/></g>
+              </g>
+            </defs>
+            <g stroke="currentColor"><use href="#lines"/><use href="#lines" transform="translate(700 600) rotate(180)"/></g>
+            <g class="ports" stroke-width="1.4">
+              <path d="M37 415 173 337H308" stroke="#fa612a"/>
+              <path d="M659 181 510 267H382" stroke="#6dbdb0"/>
+              <circle cx="103" cy="377" r="4" fill="#ff743d"/><circle cx="595" cy="218" r="4" fill="#82decf"/>
+            </g>
+            <g class="signal" stroke="var(--accent)">
+              <path d="M37 415 173 337H308"/><path stroke="#82decf" d="M659 181 510 267H382"/>
+            </g>
+            <path stroke="#7c7d7f" d="M110 87h12m-6-6v12m465-6h12m-6-6v12M110 513h12m-6-6v12m465-6h12m-6-6v12"/>
+          </svg>
+          <picture>
+            <source media="(max-width:760px)" srcset="assets/images/nucleo-560.webp 1x, assets/images/nucleo-720.webp 2x">
+            <img src="assets/images/nucleo-1080.webp" srcset="assets/images/nucleo-560.webp 560w, assets/images/nucleo-720.webp 720w, assets/images/nucleo-1080.webp 1080w" sizes="(max-width: 760px) min(75vw, 370px), (max-width: 1650px) 41vw, 655px" width="1080" height="1080" fetchpriority="high" alt="Ilustração conceitual de um processador JH em camadas, com núcleo iluminado em laranja.">
+          </picture>
+        </figure>
+        <div class="base">
+          <a href="#projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg> Role para explorar</a>
+          <details id="parceria">
+            <summary><span>Direção humana</span><i aria-hidden="true">×</i><span>Apoio da IA</span></summary>
+            <div class="partners">
+              <div><h2>Meu papel</h2><p>Identifico o problema, defino os objetivos e escolho os requisitos técnicos e a direção artística. Testo as entregas, aponto falhas e decido o que precisa mudar.</p></div>
+              <div><h2>Como uso a IA</h2><p>Peço alternativas, comparo soluções e planejo as etapas. As ferramentas também escrevem código, geram imagens, automatizam tarefas e ajudam nos testes, nas correções e na documentação.</p></div>
             </div>
-            <div class="facts__row">
-              <dt>Interesses</dt>
-              <dd>Programação, IA aplicada e automação de processos</dd>
-            </div>
-            <div class="facts__row">
-              <dt>Prática</dt>
-              <dd>Projetos pessoais com documentação, validação e controle de versões</dd>
-            </div>
-            <div class="facts__row">
-              <dt>Em aprendizado</dt>
-              <dd>Python, C e C++ (nível iniciante); HTML e CSS (nível básico)</dd>
-            </div>
-          </dl>
-        </aside>
+          </details>
+        </div>
       </div>
     </section>
 
     <!-- ============================== PROJETOS ============================== -->
-    <section class="section" id="projetos" aria-labelledby="projetos-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker"><span class="kicker__num">01</span> Projetos</p>
-          <h2 id="projetos-title">Projetos em destaque</h2>
-          <p class="section__lead">
-            Projetos pessoais que mostram como aplico programação, automação e IA
-            na prática. Em cada um estão separados o que foi feito por mim, o que
-            foi feito com apoio de IA e qual foi o resultado.
-          </p>
-        </header>
-
-        <!-- Fallback para quando o JavaScript está desativado (o main.js substitui a lista acima pela versão completa). -->
+    <section id="projetos" aria-labelledby="projetos-title">
+      <div class="wrap explorer">
+        <p class="label">Projetos</p>
+        <h2 id="projetos-title">Ecossistema JH</h2>
+        <div id="mapa"></div>
         <noscript>
           <div class="noscript">
-            <p><strong>O JavaScript está desativado.</strong> Resumo dos projetos:</p>
+            <p><strong>O JavaScript está desativado.</strong> Projetos</p>
             <ul>
-              <li>
+              <li><strong>JH Universal Production</strong> · Pesquisa em andamento sobre produção com IA. A base 1.0.0 reúne 11 módulos, quatro procedimentos e 11 casos simulados. Conhecimento → contexto → correlação → planejamento → execução → avaliação → aprendizagem e documentação. João define os critérios e avalia a entrega. O Codex implementou esta aplicação web.</li>
+              <li id="projeto-45">
                 <strong>Projeto 45 — Automação audiovisual assistida por IA:</strong>
-                documentário “Quando os jogos ficaram tão caros?” (104 cenas, cerca de 26 minutos,
-                36 missões de produção), com roteiro e direção de João e scripts, animações e
-                validações apoiados por IA. Ferramentas: ChatGPT, Freebuff, Blender, Python e FFmpeg.
+                documentário publicado no canal Jhon Henry como “Estão Destruindo Minha Vontade de Jogar”
+                (título de trabalho: “Quando os jogos ficaram tão caros?”), com 104 cenas, cerca de 26 minutos
+                e 36 missões de produção, roteiro e direção de João e scripts, animações e validações apoiados
+                por IA. Ferramentas: ChatGPT, Freebuff, Blender, Python e FFmpeg.
+                <a href="https://www.youtube.com/watch?v=gzEhOUfF0Qo" target="_blank" rel="noopener noreferrer">Assistir ao vídeo completo no YouTube</a>.
                 Amostra visual: <a href="assets/media/projeto45-preview.mp4">vídeo de 18 s, sem áudio</a>
                 (<a href="assets/images/projeto45-poster.webp">imagem de capa</a>).
               </li>
@@ -129,7 +126,7 @@
               <li>
                 <a href="https://github.com/JhonHenry109/JH-Bridge" target="_blank" rel="noopener noreferrer">JH Bridge no GitHub</a> — Gestão financeira e simulações para pequenos negócios.
               </li>
-              <li>
+              <li id="jh-diagnostics">
                 <a href="https://github.com/JhonHenry109/Projeto-JH-Diagnostics" target="_blank" rel="noopener noreferrer">JH Diagnostics no GitHub</a> — Monitoramento e diagnóstico guiado de computadores Windows.
               </li>
               <li>
@@ -137,162 +134,105 @@
                 operações básicas, apagar e limpar.
                 <a href="https://65ada633447215bd424434fc--fascinating-pothos-b5d854.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir a calculadora</a>.
               </li>
-              <li>
+              <li id="portfolio-profissional">
                 <strong>Portfólio profissional:</strong> este site, feito em HTML, CSS e JavaScript
                 sem frameworks. <a href="https://github.com/JhonHenry109/jhonhenry109.github.io">Código do site no GitHub</a>.
+              </li>
+              <li>
+                <strong>Projetos futuros (em planejamento, nada implementado):</strong>
+                JH Jarvis, conceito de assistente conversacional por voz; e Jogo interativo de portfólio,
+                conceito de jogo para explorar o portfólio. Detalhes na seção de projetos futuros.
               </li>
             </ul>
           </div>
         </noscript>
+      </div>
+      <div id="projects-list"></div>
+    </section>
 
-        <div class="projects" id="projects-list" data-render="projects"></div>
-
-        <p class="section__foot">Novos projetos serão adicionados aqui conforme forem concluídos.</p>
+    <!-- ============================== PROJETOS FUTUROS ============================== -->
+    <section id="futuros" class="chapter" aria-labelledby="futuros-title">
+      <div class="wrap">
+        <div class="plans-head">
+          <div>
+            <p class="label">Planejamento</p>
+            <h2 id="futuros-title">Projetos futuros</h2>
+          </div>
+          <p class="plan-legend"><strong>Nada nesta seção está implementado.</strong> São conceitos e objetivos de pesquisa registrados para orientar os próximos estudos e decisões.</p>
+        </div>
+        <div id="futuros-list" class="plans"></div>
+        <noscript>
+          <div class="noscript">
+            <p><strong>O JavaScript está desativado.</strong> Projetos futuros (em planejamento, nada implementado):</p>
+            <ul>
+              <li><strong>JH Jarvis</strong> (nome provisório) — conceito de assistente conversacional por voz. Objetivos futuros: comunicação por voz, conversação contextualizada, orientação durante tarefas, auxílio a projetos, organização de fluxos, colaboração, integração com ferramentas e acompanhamento de produções.</li>
+              <li><strong>Jogo interativo de portfólio</strong> (nome ainda não definido) — conceito de jogo para descobrir informações sobre João, seus conhecimentos, projetos e processos. Gênero, motor gráfico, narrativa e arquitetura ainda não foram definidos.</li>
+            </ul>
+          </div>
+        </noscript>
       </div>
     </section>
 
     <!-- ============================== SOBRE ============================== -->
-    <section class="section" id="sobre" aria-labelledby="sobre-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker"><span class="kicker__num">02</span> Sobre mim</p>
-          <h2 id="sobre-title">Aprendizado contínuo, com projetos como prática</h2>
-        </header>
-
-        <div class="about">
-          <div class="about__text reveal">
-            <p>
-              Sou estudante de Engenharia da Computação pela UNIVESP e construo minha
-              base técnica em programação, automação e inteligência artificial por meio
-              de projetos pessoais. Gosto de entender o problema inteiro — da ideia à
-              entrega — e de documentar o processo para conseguir revisar e melhorar.
-            </p>
-            <p>
-              Tenho interesse especial em usar IA generativa e automação para resolver
-              problemas concretos. Procuro ser transparente sobre o que fiz individualmente
-              e o que foi feito em colaboração com ferramentas de IA, com validação técnica
-              e sem esconder as limitações do que ainda estou aprendendo.
-            </p>
-            <p>
-              Estou no início da minha trajetória em desenvolvimento de software e quero
-              evoluir com prática constante: escrevendo código, testando, documentando e
-              pedindo feedback.
-            </p>
-          </div>
-
-          <aside class="side-card reveal" aria-labelledby="exp-title">
-            <p class="kicker kicker--muted">Experiência profissional</p>
-            <h3 id="exp-title">Operador de Caixa</h3>
-            <p class="side-card__meta">Pão de Açúcar · junho de 2025 – agosto de 2026</p>
-            <p class="side-card__text">
-              Atendimento ao cliente, organização, operações de caixa e apoio às
-              atividades da loja.
-            </p>
-          </aside>
+    <section id="sobre" class="chapter" aria-labelledby="sobre-title">
+      <div class="wrap split">
+        <div>
+          <p class="label">Sobre mim</p>
+          <h2 id="sobre-title">Minha trajetória</h2>
+          <p class="prose">Como retomar uma produção com mais de cem cenas sem perder o histórico de cada uma? É o tipo de problema que gosto de investigar.</p>
+          <p class="prose">Estou no início da minha formação em software e aprendo principalmente por conta própria: cursos escolhidos por iniciativa própria, bootcamps, materiais gratuitos, documentação e prática em projetos. Uso meus projetos para praticar programação e aprender a trabalhar com IA. Defino o problema, acompanho a execução e documento o que precisa de revisão.</p>
         </div>
+        <ol class="timeline">
+          <li><span class="mono">Graduação em andamento</span>
+            <h3>Engenharia da Computação</h3>
+            <p>UNIVESP · Estudo programação, matemática e sistemas. Quero aprofundar minha prática em desenvolvimento e automação.</p></li>
+          <li><span class="mono">Jun 2025 — Ago 2026</span>
+            <h3>Operador de caixa</h3>
+            <p>Pão de Açúcar · Atendimento ao cliente, operações de caixa, organização e apoio às atividades da loja.</p>
+            <ul class="transfer" aria-label="Competências transferíveis do trabalho como operador de caixa">
+              <li>Organização</li><li>Atenção aos detalhes</li><li>Precisão operacional</li>
+              <li>Responsabilidade</li><li>Identificação de inconsistências</li><li>Resolução de problemas</li>
+              <li>Comunicação e atendimento</li><li>Trabalho em equipe</li>
+              <li>Adaptação a sistemas digitais</li><li>Cumprimento de procedimentos</li>
+            </ul>
+            <p class="note">A função não envolvia desenvolvimento de software ou IA. Essas competências foram desenvolvidas no atendimento e na operação de caixa e hoje ajudam na organização e na conferência de projetos técnicos.</p></li>
+          <li><span class="mono">Experiência prática · período curto</span>
+            <h3>Manutenção de computadores e notebooks</h3>
+            <p>Conhecimento intermediário de informática e de manutenção de computadores e notebooks, desenvolvido por estudo independente, cursos e prática. Realizei manutenção de forma autônoma por um período curto; as datas não foram registradas neste portfólio.</p>
+            <p class="note">A prática com hardware e diagnóstico ajuda a explicar o interesse pelo <a href="#jh-diagnostics">JH Diagnostics</a> e pela Engenharia da Computação.</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- ============================== COMPETÊNCIAS ============================== -->
-    <section class="section" id="competencias" aria-labelledby="competencias-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker"><span class="kicker__num">03</span> Competências</p>
-          <h2 id="competencias-title">O que estou aprendendo e o que já pratico</h2>
-          <p class="section__lead">
-            As etiquetas indicam se o conhecimento está em aprendizado inicial, foi
-            praticado em projetos ou é uma familiaridade. Não há notas nem porcentagens.
-          </p>
-        </header>
-
-        <div class="skills">
-          <article class="skill-group reveal" aria-labelledby="skill-programacao">
-            <h3 id="skill-programacao">Programação</h3>
-            <ul class="skill-list">
-              <li>
-                <span class="skill__name">Python</span>
-                <span class="skill__level skill__level--learning">Nível iniciante</span>
-              </li>
-              <li>
-                <span class="skill__name">C e C++</span>
-                <span class="skill__level skill__level--learning">Nível iniciante</span>
-              </li>
-              <li>
-                <span class="skill__name">HTML e CSS</span>
-                <span class="skill__level skill__level--practice">Nível básico</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal" aria-labelledby="skill-ia">
-            <h3 id="skill-ia">Inteligência artificial e automação</h3>
-            <ul class="skill-list">
-              <li>
-                <span class="skill__name">Inteligência artificial generativa</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Engenharia de prompts</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Automação de processos assistida por IA</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Coordenação de agentes de IA</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal" aria-labelledby="skill-ferramentas">
-            <h3 id="skill-ferramentas">Ferramentas e processos</h3>
-            <ul class="skill-list">
-              <li>
-                <span class="skill__name">Documentação técnica</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Controle de versões de projetos</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Validação e controle de qualidade</span>
-                <span class="skill__level skill__level--practice">Prática em projetos</span>
-              </li>
-              <li>
-                <span class="skill__name">Blender e FFmpeg</span>
-                <span class="skill__level skill__level--familiar">Familiaridade</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal" aria-labelledby="skill-hardware">
-            <h3 id="skill-hardware">Hardware</h3>
-            <ul class="skill-list">
-              <li>
-                <span class="skill__name">Hardware e manutenção de computadores</span>
-                <span class="skill__level skill__level--familiar">Familiaridade</span>
-              </li>
-            </ul>
-          </article>
-        </div>
+    <section id="competencias" class="chapter" aria-labelledby="tec-title">
+      <div class="wrap">
+        <p class="label">Conhecimentos</p>
+        <h2 id="tec-title">Estudo e prática</h2>
+        <dl class="skills">
+          <div><dt>Programação</dt><dd>Python, C e C++ em nível iniciante. HTML e CSS em nível básico, praticados no <a href="#portfolio-profissional">portfólio</a> e na <a href="#calculadora-web">Calculadora Web</a>.</dd><dd>Em estudo</dd></div>
+          <div><dt>Informática e manutenção</dt><dd>Conhecimento intermediário de informática e de manutenção de computadores e notebooks, com experiência prática, inclusive em um período curto de trabalho autônomo.</dd><dd>Nível intermediário</dd></div>
+          <div><dt>IA e LLMs</dt><dd>Conhecimentos conceituais sobre LLMs, noções de engenharia de prompts e de contexto aplicadas aos projetos, uso prático de ferramentas de IA e desenvolvimento assistido de software. Automação de processos e coordenação de agentes de IA no <a href="#projeto-45">Projeto 45</a>.</dd><dd>Prática em projetos</dd></div>
+          <div><dt>Produção audiovisual com IA</dt><dd>Produção audiovisual assistida por IA, experimentação com geração e implementação de animações e avaliação de resultados no <a href="#projeto-45">Projeto 45</a> e nos projetos JH.</dd><dd>Prática em projetos</dd></div>
+          <div><dt>Processos e documentação</dt><dd>Documentação técnica, controle de versões, validação, organização de instruções e critérios e bases reutilizáveis de conhecimento. Registro essas decisões no <a href="#portfolio-profissional">portfólio</a>.</dd><dd>Prática em projetos</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- ============================== FORMAÇÃO E CERTIFICADOS ============================== -->
-    <section class="section" id="formacao" aria-labelledby="formacao-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker"><span class="kicker__num">04</span> Formação e certificados</p>
-          <h2 id="formacao-title">Formação acadêmica, cursos e idiomas</h2>
-          <p class="section__lead">
-            Informações acadêmicas e certificações confirmadas até o momento.
-            Imagens, PDFs e links de verificação serão adicionados quando existirem.
-          </p>
-        </header>
-
+    <section id="formacao" aria-labelledby="formacao-title" class="chapter">
+      <div class="wrap">
+        <div class="formation-head">
+          <div>
+            <p class="label">Formação</p>
+            <h2 id="formacao-title">Cursos e idiomas</h2>
+            <p class="prose">Além da graduação, complemento a formação com cursos e bootcamps escolhidos por iniciativa própria. Falo português e estou estudando inglês.</p>
+          </div>
+          <dl class="languages" aria-label="Idiomas">
+            <div><dt>Português</dt><dd><span class="mono">Nível</span>Idioma principal</dd></div>
+            <div><dt>Inglês</dt><dd><span class="mono">Em estudo</span>Nível intermediário inicial (nível 1)</dd></div>
+          </dl>
+        </div>
         <noscript>
           <div class="noscript">
             <p><strong>O JavaScript está desativado.</strong> Resumo da formação:</p>
@@ -303,54 +243,57 @@
             </ul>
           </div>
         </noscript>
+        <div id="certificates-list" class="courses"></div>
+      </div>
+    </section>
 
-        <div class="certs" id="certificates-list" data-render="certificates"></div>
-
-        <div class="languages">
-          <h3>Idiomas</h3>
-          <ul>
-            <li><strong>Português</strong></li>
-            <li><strong>Inglês</strong> — intermediário inicial (nível 1), em desenvolvimento</li>
-          </ul>
+    <!-- ============================== DOCUMENTAÇÃO AUDIOVISUAL ============================== -->
+    <section id="estudos" aria-labelledby="estudos-title" class="chapter">
+      <div class="wrap">
+        <div class="studies-head">
+          <div>
+            <p class="label">Documentação audiovisual</p>
+            <h2 id="estudos-title">Estudos de caso</h2>
+          </div>
+          <p class="prose">Duas gravações em que explico e demonstro meu processo de produção assistida por inteligência artificial estão em edição. Quando forem publicadas, cada uma terá sua própria ficha aqui.</p>
         </div>
+        <div id="studies-list" class="studies"></div>
+        <noscript>
+          <div class="noscript">
+            <p><strong>O JavaScript está desativado.</strong> Documentação audiovisual: duas gravações do processo de produção assistida por IA estão em edição pelo autor. Título, descrição e duração ainda não foram definidos.</p>
+          </div>
+        </noscript>
       </div>
     </section>
 
     <!-- ============================== CONTATO ============================== -->
-    <section class="section" id="contato" aria-labelledby="contato-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker"><span class="kicker__num">05</span> Contato</p>
-          <h2 id="contato-title">Contato profissional</h2>
-          <p class="section__lead">
-            Conheça meus projetos e acompanhe as atualizações no GitHub.
-          </p>
-        </header>
-
-        <!-- O main.js substitui o aviso abaixo pelos canais configurados em data/site.js. -->
-        <div class="contact__links" id="contact-links" data-render="contact">
-          <a class="btn btn--ghost" href="https://github.com/JhonHenry109">GitHub</a>
+    <section id="contato" aria-labelledby="contato-title">
+      <div class="wrap finish">
+        <div>
+          <p class="label">Contato</p>
+          <h2 id="contato-title">Vamos conversar<span>?</span></h2>
+          <p class="prose" id="contact-copy">Acompanhe os projetos no GitHub, veja as produções no canal Jhon Henry ou escreva para <a href="mailto:joaovictorsdlinformatica@gmail.com">joaovictorsdlinformatica@gmail.com</a>.</p>
+          <div class="actions" id="contact-links">
+            <a class="btn primary" href="https://github.com/JhonHenry109" target="_blank" rel="noopener noreferrer">GitHub <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="btn" href="mailto:joaovictorsdlinformatica@gmail.com">E-mail <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="btn" href="https://www.youtube.com/@Jhonhenry557" target="_blank" rel="noopener noreferrer">YouTube <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <p class="prose contact-note">O <strong>Jhon Henry</strong> é um canal dedicado principalmente a jogos, com abordagens ocasionais sobre tecnologia e aspectos técnicos da indústria. As produções também permitem conhecer, na prática, resultados do meu processo audiovisual assistido por inteligência artificial.</p>
         </div>
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 62 34" width="56" height="32" aria-hidden="true"><path fill="currentColor" d="M17 2h8l-4 20Q19 32 9 32H0l1.6-7H9q4 0 4.6-4ZM30 2h8l-2.3 11H46l2.3-11h8l-6.2 30h-8l2.5-12H34.3l-2.5 12h-8Z"/><path fill="#ff662c" d="M55 25h7l-1.4 7h-7z"/></svg></div>
       </div>
     </section>
   </main>
-
-  <!-- ============================== RODAPÉ ============================== -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p class="site-footer__credit">
-        Desenvolvido por João Victor com auxílio de inteligência artificial.
-      </p>
-      <p class="site-footer__meta">
-        © <span id="year">2026</span> João Victor Silva de Lima · Página estática, sem cookies ou rastreamento.
-      </p>
-    </div>
+  <footer class="wrap foot">
+    <p>© <span id="year">2026</span> João Victor Silva de Lima<br>Desenvolvido com auxílio de IA · Sem cookies ou rastreamento</p>
+    <a class="textlink" href="#inicio">Voltar ao início <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg></a>
   </footer>
-
-  <!-- Dados e comportamento (tudo com caminhos relativos) -->
-  <script src="data/site.js" defer></script>
   <script src="data/projects.js" defer></script>
+  <script src="data/future.js" defer></script>
+  <script src="data/studies.js" defer></script>
   <script src="data/certificates.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/browser.js" defer></script>
 </body>
 </html>

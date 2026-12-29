@@ -1,0 +1,70 @@
+/* Sistema compartilhado */
+:root {
+  color-scheme: dark;
+  --bg: #090a0b; --paper: #f5f5f4; --muted: #b2b5ba; --dim: #999da3;
+  --rule: #2b2e30; --panel: #111315; --accent: #ff6a30; --ink: #100f0e;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.72,.22,1);
+  --gap: clamp(1.3rem,4vw,4rem); --space: clamp(4.25rem,7.3vw,8rem);
+  --radius: 9px; --mast: 80px;
+}
+*, *::before, *::after {box-sizing:border-box}
+html {scroll-padding-top: var(--mast); background:var(--bg)}
+body {margin:0; color:var(--paper); background:var(--bg); font: 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased}
+:where(p, h1,h2,h3,h4,ul,ol,dl,dd,figure) {margin:0}
+a,button {color:inherit; cursor:pointer; text-decoration:none}
+button {font:inherit; border:0; padding:0; background:none}
+img,video,svg {max-width:100%;display:block}
+img,video {height:auto}
+::selection {background:#ff925d; color:var(--ink)}
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid #ff9c60; outline-offset:4px}
+.skip {position:fixed;top:-8rem;left:1rem;padding:.75rem 1.3rem;background:#fff;color:#111;z-index:20}
+.skip:focus {top:1rem}
+.wrap {width:min(86%,1392px); margin-inline:auto}
+.mast {background:var(--bg);border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:10}
+.bar, #nav,.hub,.signature {display:flex;align-items:center}
+.bar {height:calc(var(--mast) - 1px);justify-content:space-between;position:relative}
+.signature {min-height:44px}
+#nav {gap:clamp(24px,3.2vw,52px);font-size:.94rem; font-weight:500;color:var(--muted)}
+#nav a {position:relative;display:grid;align-items:center;min-height:46px;transition:color .16s}
+#nav a:hover,#nav [aria-current] {color:white}
+#nav a::after {content:"";position:absolute;bottom:1px;left:50%;width:5px;height:5px;border-radius:100%;background:var(--accent);transform:translateX(-50%) scale(0);transition:transform .25s var(--ease)}
+#nav [aria-current]::after {transform: translateX(-50%) scale(1)}
+.hub {border:1px solid #393b3d; border-radius:var(--radius); gap:10px; font-size:.92rem; font-weight:600; min-height:44px; padding:0 17px;transition:background .18s,border-color .18s}
+.hub svg:last-child {width:14px}
+.hub:hover {background:#ffffff0c;border-color:#777}
+#toggle {display:none}
+@media (min-width:841px) { #nav {position:absolute;left:50%;transform:translateX(-50%)} }
+@media (max-width:1050px) {.wrap {width:90%}}
+@media (max-width:840px) {
+  :root {--mast:66px}
+  .wrap {width:calc(100% - 44px)}
+  .signature svg {width:46px}
+  .hub {margin-left:auto;font-size:.84rem;padding:0 12px;gap:7px;min-height:42px}
+  .bar {flex-wrap:wrap;height:auto;min-height:calc(var(--mast) - 1px)}
+  #nav {width:100%;order:3;gap:0;justify-content:space-between;flex-wrap:wrap;font-size:.85rem}
+  .mast:not(.ready) {position:static}
+  #toggle {display:grid;place-items:center;order:2;width:44px;height:44px;margin:0 -8px 0 14px}
+  #toggle span::before,#toggle span::after {content:"";width:23px;height:2px;display:block;background:currentColor;transform:translateY(-3px);transition:transform .22s}
+  #toggle span::after {transform:translateY(3px)}
+  #toggle[aria-expanded=true] span::before {transform:translateY(1px) rotate(45deg)}
+  #toggle[aria-expanded=true] span::after {transform:translateY(-1px) rotate(-45deg)}
+  .ready #nav {display:none;position:absolute;top:100%;width:100vw;left:-22px;padding:12px 22px 22px;background:var(--bg);border-bottom:1px solid var(--rule);max-height:calc(100dvh - var(--mast));overflow:auto}
+  #toggle[aria-expanded=true] + #nav {display:block;animation:unfold .2s var(--ease)}
+  .ready #nav a {font-size:1.15rem;min-height:52px;border-top:1px solid var(--rule)}
+  .ready #nav a::after {left:auto;right:4px;bottom:45%}
+}
+@keyframes unfold {from {opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Mesmo espaço no cabeçalho antes e depois da inicialização. */
+@media(max-width:840px) {
+  .enhance .mast:not(.ready) {position:sticky}
+  .enhance .mast:not(.ready) #nav {display:none}
+  .enhance .mast:not(.ready) .hub {margin-right:50px}
+}

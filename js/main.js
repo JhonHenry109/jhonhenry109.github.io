@@ -1,572 +1,519 @@
-/*
- * Portfólio — João Victor Silva de Lima
- * ---------------------------------------------------------------------------
- * JavaScript sem frameworks e sem dependências externas.
- *
- * O que este arquivo faz:
- *   1. Monta os cartões de projetos a partir de data/projects.js
- *   2. Monta os cartões de formação/certificados a partir de data/certificates.js
- *   3. Mostra os canais de contato configurados em data/site.js (se houver)
- *   4. Abre e fecha o menu de navegação em telas pequenas
- *   5. Aplica uma entrada discreta aos blocos abaixo da primeira dobra
- *   6. Trata erro de carregamento do vídeo e atualiza o ano do rodapé
- *
- * Regra de ouro: nada aqui é obrigatório para ler o conteúdo. Se este arquivo
- * não carregar, o HTML continua legível (há um resumo em <noscript>).
- */
-(function () {
+(() => {
   "use strict";
-
-  /* ---------- Dados globais (definidos pelos arquivos em data/) ---------- */
-  var site = window.PORTFOLIO_SITE || {};
-  var projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
-  var certificates = Array.isArray(window.PORTFOLIO_CERTIFICATES) ? window.PORTFOLIO_CERTIFICATES : [];
-
-  /* ---------- Utilidades pequenas ---------- */
-
-  // Retorna o primeiro elemento que corresponde ao seletor.
-  function $(selector, root) {
-    return (root || document).querySelector(selector);
+  const projects = window.PORTFOLIO_PROJECTS || [];
+  const $ = id => document.getElementById(id);
+  const list = value => (Array.isArray(value) ? value : [value]).filter(Boolean);
+  const root = $("projects-list");
+  const down = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg>';
+  const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>';
+  const icons = [
+    'M2 12h5l3-9 4 18 3-9h5',
+    'M3 5h18v14H3z M9 5v14m6-14v14M3 10h6m6 4h6',
+    'M2 18h20M4 18V8m16 10V8M2 12c6 0 8-1 10-7 2 6 4 7 10 7M12 5v13',
+    'm12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5'
+  ];
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
   }
-
-  // Retorna todos os elementos que correspondem ao seletor, como um array comum.
-  function $all(selector, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
-  }
-
-  // Converte um valor em texto limpo (string vazia para qualquer outro tipo).
-  function text(value) {
-    return typeof value === "string" ? value.trim() : "";
-  }
-
-  // Converte texto ou lista em uma lista de textos não vazios.
-  function toList(value) {
-    if (Array.isArray(value)) {
-      return value.map(text).filter(Boolean);
-    }
-    var single = text(value);
-    return single ? [single] : [];
-  }
-
-  // Liga externa = começa com http:// ou https:// (abre em nova aba com segurança).
-  function isExternal(href) {
-    return /^https?:\/\//i.test(href);
-  }
-
-  /*
-   * Cria um elemento HTML.
-   *   tag      nome da tag ("a", "p", "li"...)
-   *   attrs    objeto de atributos; "className" vira classe, "text" vira texto
-   *   children lista de nós ou textos inseridos dentro do elemento
-   */
-  function el(tag, attrs, children) {
-    var node = document.createElement(tag);
-
-    if (attrs) {
-      Object.keys(attrs).forEach(function (key) {
-        var value = attrs[key];
-        if (value === null || value === undefined || value === false) return;
-        if (key === "className") {
-          node.className = value;
-        } else if (key === "text") {
-          node.textContent = value;
-        } else {
-          node.setAttribute(key, value === true ? "" : String(value));
-        }
-      });
-    }
-
-    (children || []).forEach(function (child) {
-      if (child === null || child === undefined || child === false) return;
-      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
-    });
-
+  function decorate(node, svg) {
+    // Somente ícones constantes entram como marcação. Dados sempre usam textContent.
+    node.insertAdjacentHTML("beforeend", svg);
     return node;
   }
-
-  // Cria um link com aparência de botão. Links externos ganham target e rel seguros.
-  function actionLink(href, label, className) {
-    var attrs = { href: href, className: className || "btn btn--ghost btn--sm" };
-    var children = [document.createTextNode(label)];
-
-    if (isExternal(href)) {
-      attrs.target = "_blank";
-      attrs.rel = "noopener noreferrer";
-      children.push(el("span", { className: "btn__ext", "aria-hidden": "true", text: "↗" }));
-      children.push(el("span", { className: "sr-only", text: " (abre em nova aba)" }));
+  function link(href, label, cls = "textlink") {
+    const a = el("a", cls, label);
+    a.href = href;
+    if (href.startsWith("#")) return decorate(a, down);
+    if (/^https?:/.test(href)) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
     }
-
-    return el("a", attrs, children);
+    return decorate(a, arrow);
   }
-
-  // Bloco de detalhes com um título pequeno e um conteúdo.
-  function detailBlock(title, contentNodes) {
-    return el("div", { className: "details__block" }, [el("h4", { text: title })].concat(contentNodes));
+  function disclosure(label) {
+    const d = el("details");
+    d.append(el("summary", "", label));
+    return d;
   }
-
-  // Lista vira um parágrafo (1 item) ou uma lista com marcadores (2+ itens).
-  function listContent(value) {
-    var items = toList(value);
-    if (!items.length) return [];
-    if (items.length === 1) return [el("p", { text: items[0] })];
-    return [
-      el(
-        "ul",
-        null,
-        items.map(function (item) {
-          return el("li", { text: item });
-        })
-      )
-    ];
+  function map(apps) {
+    const map = $("mapa");
+    const board = el("div", "board");
+    const panel = el("div", "selection");
+    panel.id = "escolha";
+    panel.setAttribute("aria-live", "polite");
+    panel.setAttribute("aria-atomic", "true");
+    const circuits = ['M120 65H224L286 150H320','M520 65H416L354 150H320',
+      'M120 235H224L286 150H320','M520 235H416L354 150H320'];
+    decorate(board, '<svg class="wires" viewBox="0 0 640 300" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
+      circuits.map(d => '<path d="' + d + '"/>').join("") + '</svg><div class="die"><svg viewBox="0 0 62 34" width="56" height="32" aria-hidden="true"><path fill="currentColor" d="M17 2h8l-4 20Q19 32 9 32H0l1.6-7H9q4 0 4.6-4ZM30 2h8l-2.3 11H46l2.3-11h8l-6.2 30h-8l2.5-12H34.3l-2.5 12h-8Z"/><path fill="#ff662c" d="M55 25h7l-1.4 7h-7z"/></svg></div>');
+    const buttons = apps.map((p, i) => {
+      const b = el("button", "node");
+      b.setAttribute("aria-controls", panel.id);
+      decorate(b, '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="' + icons[i] + '"/></svg>');
+      b.append(el("span", "", p.title.replace(/^JH /, "")));
+      b.setAttribute("aria-label", p.title);
+      b.onclick = () => select(i);
+      board.append(b);
+      return b;
+    });
+    board.addEventListener("keydown", e => {
+      const diff = {ArrowRight:1, ArrowLeft:-1, ArrowUp:-2, ArrowDown:2}[e.key];
+      if (!diff) return;
+      e.preventDefault();
+      const i = (buttons.indexOf(e.target) + diff + buttons.length) % buttons.length;
+      buttons[i].focus();
+      select(i);
+    });
+    function select(index) {
+      const p = apps[index];
+      if (map.dataset.theme === p.id) return;
+      map.dataset.theme = p.id;
+      board.dataset.port = index;
+      board.style.setProperty("--x",index % 2 ? "1" : "-1");
+      board.style.setProperty("--y",index > 1 ? "1" : "-1");
+      buttons.forEach((b,i) => {
+        b.setAttribute("aria-pressed", String(i === index));
+        board.querySelectorAll(".wires path")[i].classList.toggle("live",i === index);
+      });
+      const symbol = buttons[index].querySelector("svg").cloneNode(true);
+      const meta = el("div","selected-label");
+      meta.append(symbol, el("span","mono","0" + (index+1) + " / " + p.category));
+      const go = link("#" + p.id,"Ver projeto");
+      go.setAttribute("aria-label","Ver projeto " + p.title);
+      panel.replaceChildren(meta,el("h3","",p.title),el("p","",p.summary),
+        el("p","relation",p.relation),go);
+    }
+    const nav = disclosure("Lista de todos os projetos");
+    const items = el("div","index");
+    for (const p of projects) items.append(link("#"+p.id,p.title));
+    nav.append(items);
+    map.append(board, panel, nav);
+    select(0);
   }
-
-  /* ---------- Mídia dos projetos ---------- */
-
-  /*
-   * Se o vídeo falhar (arquivo ausente, formato não suportado...), troca o
-   * player pela imagem de capa e mostra uma mensagem discreta.
-   */
-  function watchVideoErrors(videoEl, frame, videoData) {
-    function handleError() {
-      if (frame.getAttribute("data-failed") === "true") return;
-      frame.setAttribute("data-failed", "true");
-
-      if (videoEl.parentNode) videoEl.parentNode.removeChild(videoEl);
-
-      if (text(videoData.poster)) {
-        frame.appendChild(
-          el("img", {
-            className: "media-fallback",
-            src: text(videoData.poster),
-            alt: text(videoData.alt) || "Imagem de capa da amostra visual"
-          })
-        );
+  function caseFrame(p, index) {
+    const item = el("article", "chapter feature");
+    item.id = item.dataset.theme = p.id;
+    const box = el("div", "wrap");
+    const head = el("header", "case-head");
+    const info = el("div");
+    info.append(el("p", "mono", "0" + (index+1) + " / " + p.category + " · v" + p.version),
+      el("h3", "case-title", p.title), el("p", "prose", p.summary));
+    head.append(info);
+    if (p.repositoryUrl) head.append(link(p.repositoryUrl,"Código no GitHub"));
+    const actions = el("div","case-actions");
+    if (head.lastChild !== info) actions.append(head.lastChild);
+    const back = link("#projetos","Voltar ao mapa","to-map");
+    back.onclick = () => document.querySelectorAll(".node")[index]?.click();
+    actions.append(back);
+    head.append(actions);
+    box.append(head);
+    item.append(box);
+    root.append(item);
+    return box;
+  }
+  function infoBlock(label,value) {
+    const block = el("div");
+    block.append(el("h4","",label));
+    list(value).forEach(text => block.append(el("p","",text)));
+    return block;
+  }
+  function credits(p) {
+    const more = disclosure("Processo e autoria");
+    more.className = "credits";
+    const grid = el("div","roles");
+    for (const [label,value] of [
+      ["Objetivo",p.objective],["Como funciona",p.description],
+      ["Participação de João",p.contribution],["Participação da inteligência artificial",p.aiContribution],
+      ["Resultado",p.result],["Ferramentas",list(p.technologies).join(" · ")]
+    ]) if(list(value).length) grid.append(infoBlock(label,value));
+    more.append(grid);
+    return more;
+  }
+  function capture(p) {
+    const fig = el("figure","capture");
+    const view = el("a","zoom");
+    view.href = p.image;
+    view.setAttribute("aria-label", "Ampliar captura de " + p.title);
+    const img = el("img");
+    img.alt = p.imageAlt || p.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.fetchPriority = "low";
+    img.width = 1200;
+    img.height = ({"jh-diagnostics":1856,"jh-studio":834,"jh-bridge":674})[p.id] || 675;
+    img.src = p.preview || p.image;
+    view.append(img);
+    const icon = decorate(el("span"),arrow);
+    view.append(icon);
+    fig.append(view);
+    if (p.imageCaption) fig.append(el("figcaption","",p.imageCaption));
+    img.onerror = () => view.replaceWith(el("p","prose",img.alt + " Imagem indisponível."));
+    view.onclick = e => {
+      if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const modal = el("dialog");
+      modal.setAttribute("aria-label",p.title);
+      const close = el("button","close","Fechar ×");
+      close.onclick = () => modal.close();
+      modal.onclick = event => { if (event.target === modal) modal.close(); };
+      modal.onclose = () => { modal.remove(); view.focus({preventScroll:true}); };
+      const full = img.cloneNode();
+      full.loading = "eager";
+      full.src = p.image;
+      modal.append(close,full);
+      document.body.append(modal);
+      modal.showModal();
+    };
+    return fig;
+  }
+  function sequence(p,label) {
+    const demo = el("div","sequence");
+    const nav = el("div","steps");
+    nav.setAttribute("role","group");
+    nav.setAttribute("aria-label",label);
+    const content = el("div","insight");
+    content.setAttribute("aria-live","polite");
+    const buttons = p.steps.map(([name], i) => {
+      const b = el("button","",name);
+      b.onclick = () => pick(i);
+      nav.append(b);
+      return b;
+    });
+    function pick(i) {
+      buttons.forEach((b,n) => b.setAttribute("aria-pressed", String(n === i)));
+      const text = el("p","",p.steps[i][1]);
+      content.replaceChildren(text);
+      demo.dataset.step = i;
+      demo.style.setProperty("--step",String(i));
+      demo.dispatchEvent(new Event("stepchange"));
+      const path = demo.querySelector(".plot path");
+      if (path?.animate && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        path.getAnimations().forEach(a => a.cancel());
+        path.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:450});
       }
-
-      var message = el("p", {
-        className: "media-error",
-        role: "status",
-        text: "Não foi possível carregar a demonstração em vídeo neste navegador. A imagem de capa continua disponível."
-      });
-      frame.parentNode.insertBefore(message, frame.nextSibling);
     }
-
-    var source = videoEl.querySelector("source");
-    if (source) source.addEventListener("error", handleError);
-    videoEl.addEventListener("error", handleError);
+    pick(0);
+    demo.append(el("h4","mono",label),nav,content);
+    return demo;
   }
-
-  // Monta a área de mídia do cartão: vídeo (com pôster) ou imagem ou nada.
-  function mediaBlock(project) {
-    var videoData = project.video;
-
-    if (videoData && text(videoData.src)) {
-      var figure = el("figure", { className: "project__media project__media--video" });
-      var frame = el("div", { className: "video-frame" });
-      var videoEl = el("video", {
-        controls: true,
-        preload: "none", // nada é baixado até o visitante apertar "reproduzir"
-        playsinline: true,
-        muted: true, // a amostra não tem áudio
-        width: Number(videoData.width) || 1280,
-        height: Number(videoData.height) || 720,
-        poster: text(videoData.poster) || null
-      });
-      // Reforça o modo sem áudio também pela propriedade (o atributo basta no HTML
-      // estático, mas em elementos criados via JavaScript a propriedade é separada).
-      videoEl.muted = true;
-      videoEl.defaultMuted = true;
-
-      videoEl.appendChild(
-        el("source", { src: text(videoData.src), type: text(videoData.type) || "video/mp4" })
-      );
-      videoEl.appendChild(
-        document.createTextNode("Seu navegador não conseguiu carregar a amostra em vídeo.")
-      );
-
-      frame.appendChild(videoEl);
-      figure.appendChild(frame);
-      watchVideoErrors(videoEl, frame, videoData);
-
-      var caption = el("figcaption", { className: "project__caption" });
-      if (text(videoData.caption)) caption.appendChild(el("strong", { text: text(videoData.caption) }));
-      if (text(videoData.note)) caption.appendChild(el("span", { text: text(videoData.note) }));
-      if (caption.childNodes.length) figure.appendChild(caption);
-
-      return figure;
-    }
-
-    if (text(project.image)) {
-      var imageFigure = el("figure", { className: "project__media project__figure" });
-      var frame = imageFigure;
-      if (project.layout === "app" && text(project.repositoryUrl)) {
-        frame = el("a", {
-          href: text(project.repositoryUrl), className: "project__cover",
-          target: "_blank", rel: "noopener noreferrer", tabindex: "-1",
-          "aria-label": "Abrir " + project.title + " no GitHub (nova aba)"
-        });
-        imageFigure.appendChild(frame);
+  function diagnostics(p, i) {
+    const box = caseFrame(p, i);
+    const body = el("div","stage");
+    const demo = sequence(p,"Dados simulados · o que investigar");
+    const plot = el("div", "plot");
+    decorate(plot, '<svg viewBox="0 0 400 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path pathLength="1" d="M0 63H30L65 61 76 50 103 48 113 36 156 36 185 32 195 10 220 14 253 10 270 14 295 13 310 15 338 17 350 13 380 16 400 14"/></svg>');
+    plot.append(el("small","","Curva fictícia para mostrar como investigar um alerta."));
+    demo.append(plot);
+    body.append(demo,capture(p));
+    body.id = "diag-sample";
+    box.append(body,credits(p));
+  }
+  function studio(p, i) {
+    const box = caseFrame(p,i);
+    const strip = el("div","reel");
+    const scene = sequence(p,"Fluxo ilustrativo de uma produção");
+    const track = el("div","track");
+    track.setAttribute("aria-hidden","true");
+    for (let n = 0; n < 6; n++) track.append(el("span","",String(n+1).padStart(2,"0")));
+    scene.querySelector(".steps").before(track);
+    strip.append(capture(p),scene);
+    box.append(strip,credits(p));
+  }
+  function bridge(p, i) {
+    const box = caseFrame(p,i);
+    const stage = el("div","stage");
+    const guide = sequence(p,"Primeiro acesso · exemplo conceitual");
+    const ledger = el("div","ledger");
+    const label = el("label","","Empresa fictícia");
+    const picker = el("select");
+    label.append(picker);
+    const sheet = el("div","sheet");
+    sheet.setAttribute("aria-live","polite");
+    p.samples.forEach(([name]) => picker.append(el("option","",name)));
+    const money = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+    function organize() {
+      const [name,area,income,cost] = p.samples[picker.selectedIndex];
+      const step = Number(guide.dataset.step);
+      sheet.replaceChildren(el("p","sector",area + " · Simulação de um mês"));
+      sheet.setAttribute("aria-label",name);
+      if (!step) {
+        sheet.append(el("p","","Selecione Registros para organizar as entradas e saídas do mês."));
+        return;
       }
-      frame.appendChild(
-        el("img", {
-          src: text(project.image),
-          alt: text(project.imageAlt) || text(project.title),
-          loading: "lazy",
-          decoding: "async",
-          width: 1280,
-          height: 720
-        })
-      );
-      if (text(project.imageCaption)) {
-        imageFigure.appendChild(
-          el("figcaption", { className: "project__caption" }, [
-            el("span", { text: text(project.imageCaption) })
-          ])
-        );
+      const entries = [["Entradas",income],["Saídas",cost]];
+      if (step === 2) entries.push(["Diferença",income-cost]);
+      for (const [key,value] of entries) {
+        const line = el("div","entry");
+        line.append(el("span","",key),el("strong","",money.format(value)));
+        line.style.setProperty("--amount",String(Number(value)/income));
+        sheet.append(line);
       }
-      return imageFigure;
     }
-
-    return null;
+    guide.addEventListener("stepchange",organize);
+    picker.onchange = organize;
+    organize();
+    ledger.append(label,sheet);
+    guide.append(ledger,el("p","future",p.roadmap));
+    stage.append(guide,capture(p));
+    box.append(stage,credits(p));
   }
-
-  /* ---------- Cartões de projeto ---------- */
-
-  function projectCard(project) {
-    var id = text(project.id) || "projeto";
-    var titleId = id + "-title";
-    var card = el("article", {
-      className: "project reveal" + (project.featured ? " project--featured" : project.layout === "app" ? " project--app" : ""),
-      id: id,
-      "aria-labelledby": titleId
+  function method(p,i) {
+    const box = caseFrame(p,i);
+    const body = el("div","method");
+    const question = el("div");
+    question.append(el("h4","",p.question),el("p","prose",p.problem),el("p","prose",p.origin));
+    const flow = sequence(p,"Ciclo de produção");
+    const path = el("div","loop");
+    path.setAttribute("aria-hidden","true");
+    p.steps.forEach(() => path.append(el("i")));
+    flow.querySelector(".steps").before(path);
+    body.append(question,flow);
+    const facts = el("dl","facts");
+    p.facts.forEach(([value,key]) => {
+      const pair = el("div");
+      pair.append(el("dt","",key),el("dd","",value));
+      facts.append(pair);
     });
-
-    var media = mediaBlock(project);
-    if (media) card.appendChild(media);
-
-    var body = el("div", { className: "project__body" });
-
-    // Linha de metadados: categoria · situação · ano (só o que existir).
-    var metaItems = [text(project.category), text(project.status), text(project.year)].filter(Boolean);
-    if (metaItems.length) {
-      var meta = el("p", { className: "project__meta" });
-      metaItems.forEach(function (item, index) {
-        if (index > 0) meta.appendChild(el("span", { className: "dot", "aria-hidden": "true" }));
-        meta.appendChild(el("span", { text: item }));
-      });
-      body.appendChild(meta);
+    const research = el("div","research");
+    research.append(infoBlock("Como funciona hoje",p.record),infoBlock("O que quero testar",p.roadmap));
+    box.append(body,facts,el("p","prose",p.result),research);
+    for (const entry of list(p.evidence)) {
+      if (entry.label && entry.href) box.append(link(entry.href,entry.label));
     }
-
-    body.appendChild(el("h3", { className: "project__title", id: titleId, text: text(project.title) }));
-
-    if (text(project.summary)) {
-      body.appendChild(el("p", { className: "project__summary", text: text(project.summary) }));
-    }
-
-    // Números ou destaques curtos (ex.: "104 cenas").
-    var highlights = toList(project.highlights);
-    if (highlights.length) {
-      var stats = el("ul", { className: "stats", "aria-label": "Números do projeto" });
-      highlights.forEach(function (item) {
-        stats.appendChild(el("li", { text: item }));
-      });
-      body.appendChild(stats);
-    }
-
-    // Tecnologias e ferramentas.
-    var technologies = toList(project.technologies);
-    if (technologies.length) {
-      var tags = el("ul", { className: "tags", "aria-label": "Tecnologias e ferramentas" });
-      technologies.forEach(function (item) {
-        tags.appendChild(el("li", { text: item }));
-      });
-      body.appendChild(tags);
-    }
-
-    // Botões de acesso direto (só aparecem se a URL existir).
-    var actions = el("div", { className: "project__actions" });
-    var demoUrl = text(project.demoUrl);
-    if (demoUrl) {
-      actions.appendChild(
-        actionLink(demoUrl, text(project.demoLabel) || "Abrir projeto", "btn btn--primary btn--sm")
-      );
-    }
-    var repositoryUrl = text(project.repositoryUrl);
-    if (repositoryUrl) {
-      var appCard = project.layout === "app";
-      var label = text(project.repositoryLabel) || (appCard ? "Ver no GitHub" : "Ver repositório");
-      var link = actionLink(repositoryUrl, label, appCard ? "btn btn--primary btn--sm" : "btn btn--ghost btn--sm");
-      link.setAttribute("aria-label", label + " — " + project.title + (isExternal(repositoryUrl) ? " (nova aba)" : ""));
-      actions.appendChild(link);
-    }
-    if (actions.childNodes.length) body.appendChild(actions);
-
-    // Detalhes (elemento nativo <details>: abre e fecha sem JavaScript).
-    var detailsBody = el("div", { className: "details__body" });
-
-    if (text(project.objective)) {
-      detailsBody.appendChild(detailBlock("Objetivo", [el("p", { text: text(project.objective) })]));
-    }
-
-    var description = toList(project.description);
-    if (description.length) {
-      detailsBody.appendChild(
-        detailBlock(
-          "Sobre o projeto",
-          description.map(function (paragraph) {
-            return el("p", { text: paragraph });
-          })
-        )
-      );
-    }
-
-    var gridBlocks = [];
-    var contribution = listContent(project.contribution);
-    if (contribution.length) gridBlocks.push(detailBlock("Participação de João", contribution));
-    var aiContribution = listContent(project.aiContribution);
-    if (aiContribution.length) gridBlocks.push(detailBlock("Participação da inteligência artificial", aiContribution));
-    var result = listContent(project.result);
-    if (result.length) gridBlocks.push(detailBlock("Resultado", result));
-    if (gridBlocks.length) detailsBody.appendChild(el("div", { className: "details__grid" }, gridBlocks));
-
-    // Links extras (documentação, vídeo completo, etc.), quando existirem.
-    var extraLinks = (Array.isArray(project.links) ? project.links : []).filter(function (link) {
-      return link && text(link.href) && text(link.label);
-    });
-    if (extraLinks.length) {
-      var linksRow = el("div", { className: "details__links" });
-      extraLinks.forEach(function (link) {
-        linksRow.appendChild(actionLink(text(link.href), text(link.label), "btn btn--ghost btn--sm"));
-      });
-      detailsBody.appendChild(linksRow);
-    }
-
-    if (text(project.detailsNote)) {
-      detailsBody.appendChild(el("p", { className: "details__note", text: text(project.detailsNote) }));
-    }
-
-    if (detailsBody.childNodes.length) {
-      var details = el("details", { className: "project__details" });
-      details.appendChild(
-        el("summary", null, [el("span", { text: text(project.detailsLabel) || "Ver detalhes do projeto" })])
-      );
-      details.appendChild(detailsBody);
-      body.appendChild(details);
-    }
-
-    card.appendChild(body);
-    return card;
+    box.append(credits(p));
   }
-
-  function renderProjects() {
-    var mount = $('[data-render="projects"]');
-    if (!mount) return;
-
-    mount.textContent = "";
-
-    // Projetos com featured: true vêm primeiro; a ordem dos demais é mantida.
-    var ordered = projects.slice().sort(function (a, b) {
-      return Number(Boolean(b && b.featured)) - Number(Boolean(a && a.featured));
-    });
-
-    ordered.forEach(function (project) {
-      if (!project || !text(project.title)) return; // ignora entradas inválidas
-      mount.appendChild(projectCard(project));
-    });
+  function education(cert) {
+    const item = el("div","course");
+    item.id = cert.id;
+    const kind = [cert.type,cert.institution,cert.hours,cert.date].filter(Boolean).join(" · ");
+    if (kind) item.append(el("p","mono",kind));
+    item.append(el("h3","",cert.title));
+    if (cert.status) item.append(el("p","status",cert.status));
+    if (cert.description) item.append(el("p","",cert.description));
+    if (list(cert.skills).length) item.append(el("p","skills-line","Competências: " + list(cert.skills).join(" · ")));
+    if (cert.image) item.append(capture({ ...cert, imageCaption:cert.imageAlt }));
+    if (cert.pdfUrl) item.append(link(cert.pdfUrl,"Certificado (PDF)"));
+    if (cert.verificationUrl) item.append(link(cert.verificationUrl,"Verificar certificado"));
+    $("certificates-list").append(item);
   }
-
-  /* ---------- Formação e certificados ---------- */
-
-  function certificateCard(cert) {
-    var card = el("article", { className: "cert reveal", id: text(cert.id) || null });
-
-    var metaItems = [text(cert.type), text(cert.status), text(cert.date)].filter(Boolean);
-    if (metaItems.length) {
-      var meta = el("p", { className: "cert__meta" });
-      metaItems.forEach(function (item, index) {
-        if (index > 0) meta.appendChild(el("span", { className: "sep", "aria-hidden": "true", text: "·" }));
-        meta.appendChild(el("span", { text: item }));
-      });
-      card.appendChild(meta);
+  function movie(v) {
+    const fig = el("figure","movie");
+    const video = el("video");
+    video.controls = true;
+    video.preload = "none";
+    video.setAttribute("loading","lazy");
+    video.playsInline = true;
+    video.width = v.width || 1280;
+    video.height = v.height || 720;
+    if (v.poster) video.poster = v.poster;
+    video.setAttribute("aria-label",v.caption || "Amostra visual");
+    video.onerror = () => {
+      const fail = el("p","prose","O vídeo não carregou.");
+      if (v.poster) fail.append(" ",link(v.poster,"Ver imagem de capa"));
+      video.replaceWith(fail);
+    };
+    video.src = v.src;
+    fig.append(video);
+    const desc = [v.caption,v.note].filter(Boolean).join(" ");
+    if (desc) fig.append(el("figcaption","",desc));
+    if (v.transcript) {
+      const alt = disclosure("Descrição das cenas");
+      alt.className = "transcript";
+      alt.append(el("p","",v.transcript));
+      fig.append(alt);
     }
-
-    card.appendChild(el("h3", { text: text(cert.title) }));
-
-    if (text(cert.institution)) {
-      card.appendChild(el("p", { className: "cert__institution", text: text(cert.institution) }));
-    }
-    if (text(cert.description)) {
-      card.appendChild(el("p", { className: "cert__desc", text: text(cert.description) }));
-    }
-
-    if (text(cert.image)) {
-      var figure = el("figure");
-      figure.appendChild(
-        el("img", {
-          src: text(cert.image),
-          alt: text(cert.imageAlt) || "Imagem de " + text(cert.title),
-          loading: "lazy",
-          decoding: "async"
-        })
-      );
-      card.appendChild(figure);
-    }
-
-    // Botões só são criados quando o arquivo ou o link existir de verdade.
-    var links = el("div", { className: "cert__links" });
-    if (text(cert.pdfUrl)) {
-      links.appendChild(actionLink(text(cert.pdfUrl), "Abrir PDF", "btn btn--ghost btn--sm"));
-    }
-    if (text(cert.verificationUrl)) {
-      links.appendChild(actionLink(text(cert.verificationUrl), "Verificar certificado", "btn btn--ghost btn--sm"));
-    }
-    if (links.childNodes.length) card.appendChild(links);
-
-    return card;
+    return fig;
   }
-
-  function renderCertificates() {
-    var mount = $('[data-render="certificates"]');
-    if (!mount) return;
-
-    mount.textContent = "";
-    certificates.forEach(function (cert) {
-      if (!cert || !text(cert.title)) return;
-      mount.appendChild(certificateCard(cert));
-    });
+  function basic(p) {
+    const item = el("article","chapter other");
+    item.id = p.id;
+    const box = el("div","wrap");
+    const grid = el("div","extra");
+    const info = el("div");
+    const meta = [p.category,p.status,p.year].filter(Boolean).join(" · ");
+    if (meta) info.append(el("p","mono",meta));
+    info.append(el("h3","",p.title));
+    if (p.summary) info.append(el("p","prose",p.summary));
+    if (p.demoUrl) info.append(link(p.demoUrl,p.demoLabel || "Abrir projeto"));
+    if (p.repositoryUrl) info.append(link(p.repositoryUrl,"Código no GitHub"));
+    for (const x of list(p.links)) if (x.href && x.label) info.append(link(x.href,x.label,x.primary ? "btn" : "textlink"));
+    grid.append(info);
+    if (p.video?.src) grid.append(movie(p.video));
+    else if (p.image) grid.append(capture(p));
+    box.append(grid);
+    if ([p.objective,p.description,p.contribution,p.aiContribution,p.technologies,p.result].some(x=>list(x).length)) box.append(credits(p));
+    item.append(box);
+    root.append(item);
   }
-
-  /* ---------- Contato ---------- */
-
-  /*
-   * Mostra apenas os canais preenchidos em data/site.js.
-   * Se nenhum estiver configurado, o aviso estático do HTML é mantido.
-   */
-  function renderContact() {
-    var mount = $('[data-render="contact"]');
-    if (!mount) return;
-
-    var contact = site.contact || {};
-    var channels = [];
-
-    var email = text(contact.email);
-    if (email) channels.push({ label: "E-mail: " + email, href: "mailto:" + email });
-
-    var github = text(contact.github);
-    if (github) channels.push({ label: "GitHub", href: github });
-
-    var linkedin = text(contact.linkedin);
-    if (linkedin) channels.push({ label: "LinkedIn", href: linkedin });
-
-    var resume = text(contact.resume);
-    if (resume) channels.push({ label: "Currículo (PDF)", href: resume });
-
-    if (!channels.length) return;
-
-    mount.textContent = "";
-    channels.forEach(function (channel) {
-      mount.appendChild(actionLink(channel.href, channel.label, "btn btn--ghost"));
+  function journal() {
+    const block = el("section","chapter");
+    block.id = "evolucao";
+    const wrap = el("div","wrap");
+    wrap.append(el("p","label","Documentação"),el("h3","case-title","Caderno de versões"));
+    projects.filter(p => p.change).forEach(p => {
+      const log = disclosure(p.title);
+      const version = p.version ? "v" + p.version : p.status;
+      if (version) log.firstChild.prepend(el("span","mono",version));
+      log.append(el("p","prose",p.change),link("#"+p.id,"Voltar ao projeto"));
+      wrap.append(log);
     });
+    block.append(wrap);
+    root.append(block);
   }
-
-  /* ---------- Menu de navegação móvel ---------- */
-
-  function initNav() {
-    var toggle = $(".nav-toggle");
-    var nav = document.getElementById("site-nav");
-    if (!toggle || !nav) return;
-
-    function isOpen() {
-      return toggle.getAttribute("aria-expanded") === "true";
+  async function copy(text) {
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch {}
+    const area = el("textarea");
+    area.value = text;
+    area.setAttribute("readonly","");
+    area.setAttribute("aria-hidden","true");
+    area.style.cssText = "position:fixed;top:-100px;opacity:0";
+    document.body.append(area);
+    area.select();
+    let done = false;
+    try { done = document.execCommand("copy"); } catch {}
+    area.remove();
+    return done;
+  }
+  function contact() {
+    const c = window.PORTFOLIO_SITE?.contact || {};
+    const target = $("contact-links");
+    const status = $("copy-status");
+    target.replaceChildren();
+    for (const [label,href] of [["GitHub",c.github],["E-mail",c.email && "mailto:"+c.email],
+      ["LinkedIn",c.linkedin],["YouTube",c.youtube],["Currículo (PDF)",c.resume]]) {
+      if (href) target.append(link(href,label,target.children.length ? "btn" : "btn primary"));
     }
-
-    function setOpen(open) {
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
-      nav.classList.toggle("is-open", open);
+    if (c.email) {
+      const btn = el("button","btn copy");
+      btn.type = "button";
+      btn.setAttribute("aria-label","Copiar o endereço de e-mail " + c.email);
+      const label = document.createTextNode("Copiar e-mail");
+      btn.append(label);
+      decorate(btn,'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>');
+      let timer = 0;
+      btn.onclick = async () => {
+        const done = await copy(c.email);
+        clearTimeout(timer);
+        btn.classList.toggle("done",done);
+        label.textContent = done ? "E-mail copiado" : "Copiar e-mail";
+        if (status) status.textContent = done
+          ? c.email + " copiado para a área de transferência."
+          : "Não foi possível copiar automaticamente. Selecione o endereço acima e copie.";
+        timer = setTimeout(() => { btn.classList.remove("done"); label.textContent = "Copiar e-mail"; },2600);
+      };
+      target.append(btn);
     }
-
-    toggle.addEventListener("click", function () {
-      setOpen(!isOpen());
-    });
-
-    // Fecha ao escolher um link.
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest && event.target.closest("a")) setOpen(false);
-    });
-
-    // Fecha com Esc e devolve o foco ao botão.
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && isOpen()) {
-        setOpen(false);
-        toggle.focus();
+    if (!target.childElementCount) {
+      $("contact-copy").textContent = "Ainda não há canais públicos de contato.";
+      if (status) status.textContent = "";
+    }
+    target.hidden = !target.childElementCount;
+    $("year").textContent = String(new Date().getFullYear());
+  }
+  function plans(items) {
+    const host = $("futuros-list");
+    if (!host) return;
+    host.replaceChildren();
+    // Somente desenhos constantes entram como marcação; dados usam textContent.
+    const art = {
+      voice: '<svg class="plan-art" viewBox="0 0 280 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><g class="voice-bars" stroke-width="3">' +
+        [14,26,42,60,34,70,46,84,54,88,42,72,32,56,22,30].map((h,i) => '<path d="M' + (22 + i*16) + ' ' + (48 - h/2) + 'V' + (48 + h/2) + '"/>').join("") + '</g></svg>',
+      game: '<svg class="plan-art" viewBox="0 0 280 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><g stroke-width="1.2" opacity=".5">' +
+        [[56,48],[100,26],[100,70],[144,48],[188,26],[188,70],[232,48]].map(([x,y]) => '<path d="M' + (x-44) + ' ' + y + 'L' + x + ' ' + (y-22) + 'L' + (x+44) + ' ' + y + 'L' + x + ' ' + (y+22) + 'Z"/>').join("") + '</g>' +
+        '<path class="route" pathLength="1" stroke-width="2.4" d="M26 62 56 48 100 26 144 48 188 70 252 64"/><g fill="currentColor" stroke="none"><circle cx="56" cy="48" r="3.4"/><circle cx="144" cy="48" r="3.4"/><circle cx="188" cy="70" r="3.4"/></g></svg>'
+    };
+    for (const p of items) {
+      const card = el("article","plan");
+      card.id = p.id;
+      card.dataset.accent = p.accent === "game" ? "game" : "voice";
+      card.append(el("p","plan-stage",p.stage || "Projeto futuro"));
+      const fig = el("div","plan-figure");
+      fig.innerHTML = art[card.dataset.accent];
+      card.append(fig,el("h3","",p.title));
+      if (p.nameStatus) card.append(el("p","name-status",p.nameStatus));
+      if (p.summary) card.append(el("p","prose plan-summary",p.summary));
+      if (list(p.goals).length) {
+        const block = el("div","plan-goals");
+        block.append(el("h4","",p.goalsLabel || "Objetivos futuros"));
+        const ul = el("ul");
+        list(p.goals).forEach(g => ul.append(el("li","",g)));
+        block.append(ul);
+        card.append(block);
       }
-    });
-
-    // Fecha ao clicar fora do menu.
-    document.addEventListener("click", function (event) {
-      if (isOpen() && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
-    });
-
-    // Se a janela crescer para o layout de desktop, limpa o estado aberto.
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 860 && isOpen()) setOpen(false);
-    });
+      if (p.note) card.append(el("p","plan-note",p.note));
+      host.append(card);
+    }
   }
-
-  /* ---------- Entrada discreta dos blocos abaixo da primeira dobra ---------- */
-
-  function initReveal() {
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-    // Só anima o que está fora da tela ao carregar (nada pisca na primeira dobra).
-    var items = $all(".reveal").filter(function (item) {
-      return item.getBoundingClientRect().top > window.innerHeight * 0.92;
-    });
-    if (!items.length) return;
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
-    );
-
-    items.forEach(function (item) {
-      item.classList.add("will-reveal");
-      observer.observe(item);
-    });
-
-    // Rede de segurança: mesmo que a animação não dispare, o conteúdo aparece.
-    window.setTimeout(function () {
-      $all(".will-reveal").forEach(function (item) {
-        if (item.getBoundingClientRect().top < window.innerHeight) item.classList.add("is-visible");
-      });
-    }, 3000);
+  function studies(items) {
+    const host = $("studies-list");
+    if (!host) return;
+    host.replaceChildren();
+    if (!items.length) {
+      const box = el("div","studies-empty");
+      box.append(el("p","status-line","Em preparação · nenhum vídeo publicado"));
+      for (let n = 1; n <= 2; n++) {
+        const row = el("div","slot");
+        row.append(el("span","no","Gravação 0" + n),
+          el("span","desc","Em edição pelo autor. Título, descrição e duração serão definidos antes da publicação."),
+          el("span","tag","Em edição"));
+        box.append(row);
+      }
+      host.append(box);
+      return;
+    }
+    for (const s of items) {
+      const card = el("article","study");
+      if (s.id) card.id = s.id;
+      const grid = el("div","study-grid");
+      const info = el("div");
+      const meta = [s.date,s.duration].filter(Boolean).join(" · ");
+      if (meta) info.append(el("p","mono",meta));
+      info.append(el("h3","",s.title));
+      list(s.description).forEach(t => info.append(el("p","prose",t)));
+      if (list(s.tools).length) info.append(el("p","prose","Ferramentas demonstradas: " + list(s.tools).join(" · ")));
+      if (list(s.chapters).length) {
+        const ch = disclosure("Capítulos");
+        const ol = el("ol","chapters");
+        for (const pair of s.chapters) if (Array.isArray(pair) && pair[0] && pair[1]) {
+          const li = el("li");
+          li.append(el("span","mono",pair[0]),el("span","",pair[1]));
+          ol.append(li);
+        }
+        ch.append(ol);
+        info.append(ch);
+      }
+      for (const l of list(s.links)) if (l.href && l.label) info.append(link(l.href,l.label));
+      if (s.projectId) info.append(link("#" + s.projectId,"Ver o projeto relacionado"));
+      grid.append(info);
+      if (s.video) grid.append(movie({ src:s.video, poster:s.cover, caption:s.title, note:s.duration ? "Duração: " + s.duration : "" }));
+      else if (s.cover) grid.append(capture({ image:s.cover, preview:s.cover, imageAlt:s.coverAlt || s.title, title:s.title, imageCaption:"" }));
+      card.append(grid);
+      host.append(card);
+    }
   }
-
-  /* ---------- Inicialização ---------- */
-
-  function init() {
-    renderProjects();
-    renderCertificates();
-    renderContact();
-    initNav();
-    initReveal();
-
-    var yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  function planTrack(items) {
+    const map = $("mapa");
+    if (!map || !items.length) return;
+    const block = el("div","plan-track");
+    block.append(el("p","mono","Em planejamento · projetos futuros"));
+    const links = el("div","plan-links");
+    for (const p of items) links.append(link("#" + p.id,p.title));
+    block.append(links,el("p","plan-track-note","Conceitos e objetivos futuros. Nada foi implementado."));
+    map.after(block);
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  contact();
+  (window.PORTFOLIO_CERTIFICATES || []).forEach(education);
+  const layouts = { "jh-diagnostics":diagnostics, "jh-studio":studio, "jh-bridge":bridge, "jh-universal-production":method };
+  projects.forEach((p,i) => (layouts[p.id] || basic)(p,i));
+  const future = window.PORTFOLIO_FUTURE || [];
+  plans(future);
+  studies(window.PORTFOLIO_STUDIES || []);
+  if (projects.length >= 4) map(projects.slice(0,4));
+  planTrack(future);
+  if (projects.some(p => p.change)) journal();
 })();
