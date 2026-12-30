@@ -8,7 +8,7 @@ window.PORTFOLIO_PROJECTS = [
     "layout": "app",
     "summary": "Reúne medições do computador e explica possíveis causas de lentidão no Windows.",
     "objective": "Ajudar a investigar sintomas como uso elevado de memória com base em medições do próprio computador.",
-    "description": "A coleta local alimenta regras que ligam alertas a hipóteses e guias de verificação. O programa permite comparar medições antes e depois de uma ação e registrar o resultado. A partir da versão 1.2.0, a leitura avançada de temperatura pode solicitar permissão do Windows para usar um leitor auxiliar temporário.",
+    "description": "A coleta local alimenta regras que ligam alertas a hipóteses e guias de verificação. O programa permite comparar medições antes e depois de uma ação e registrar o resultado. A partir da versão 1.2.0, a leitura avançada de temperatura pode solicitar permissão do Windows para usar um leitor auxiliar temporário. Na versão 1.5.1, a interface usa a nova logo JH Diagnostics e reúne um contrato único de métricas, diagnóstico com hipóteses e confiança qualitativa, caixa-preta com histórico e Modo Gamer.",
     "technologies": [
       "Python",
       "Flask",
@@ -16,11 +16,15 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "contribution": "Defini o escopo do diagnóstico, a abordagem de leitura dos dados e a necessidade de explicar os alertas sem fazer alterações automáticas.",
     "aiContribution": "A IA implementou a coleta local, as regras de diagnóstico e os guias de resolução, além dos testes e da documentação.",
-    "result": "O modo de demonstração permite investigar situações fictícias sem coletar dados reais do computador.",
+    "result": "O modo de demonstração permite investigar situações fictícias sem coletar dados reais do computador. A caixa-preta guarda métricas agregadas e permite comparar períodos e exportar um relato anonimizado.",
     "image": "assets/images/jh-diagnostics.webp",
-    "imageAlt": "Central de diagnóstico em modo de demonstração com alerta de pressão elevada de memória.",
+    "imageWidth": 1200,
+    "imageHeight": 1700,
+    "imageAlt": "Central de diagnóstico em modo de demonstração com alerta de pressão elevada de memória e a nova logo JH Diagnostics.",
     "repositoryUrl": "https://github.com/JhonHenry109/Projeto-JH-Diagnostics",
-    "version": "1.2.0",
+    "demoUrl": "https://github.com/JhonHenry109/Projeto-JH-Diagnostics/releases/tag/v1.5.1",
+    "demoLabel": "Baixar para Windows",
+    "version": "1.5.1",
     "relation": "Assim como o Bridge, transforma dados locais em perguntas que orientam a investigação.",
     "status": "Aplicativo local",
     "steps": [
@@ -37,8 +41,8 @@ window.PORTFOLIO_PROJECTS = [
         "A leitura padrão pode mostrar a temperatura do núcleo. Os sensores disponíveis variam entre placas. Um traço indica que faltam dados confiáveis."
       ]
     ],
-    "imageCaption": "Central de diagnóstico · captura real de uma demonstração com dados fictícios, em versão anterior.",
-    "change": "A leitura de temperatura passou a distinguir o modo padrão do avançado. Quando não há leitura confiável, a interface mostra um traço.",
+    "imageCaption": "Central de diagnóstico · captura real da demonstração com dados fictícios na versão 1.5.1, com a nova logo JH Diagnostics.",
+    "change": "A versão 1.5.1 atualiza a marca com a nova logo e conclui o GATE 3: contrato de 18 métricas, diagnóstico com hipótese e confiança qualitativa, caixa-preta com histórico, Modo Gamer e importação do banco 1.2.0.",
     "preview": "assets/images/diagnostics-720.webp"
   },
   {

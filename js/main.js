@@ -201,6 +201,7 @@
   }
   function diagnostics(p, i) {
     const box = caseFrame(p, i);
+    if (p.demoUrl) box.querySelector(".case-actions").prepend(link(p.demoUrl,p.demoLabel || "Baixar para Windows","btn bridge-download"));
     const body = el("div","stage");
     const demo = sequence(p,"Dados simulados · o que investigar");
     const plot = el("div", "plot");
