@@ -142,8 +142,8 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.fetchPriority = "low";
-    img.width = 1200;
-    img.height = ({"jh-diagnostics":1856,"jh-studio":834,"jh-bridge":674})[p.id] || 675;
+    img.width = p.imageWidth || 1200;
+    img.height = p.imageHeight || ({"jh-diagnostics":1856,"jh-studio":834})[p.id] || 675;
     img.src = p.preview || p.image;
     view.append(img);
     const icon = decorate(el("span"),arrow);
@@ -225,7 +225,8 @@
   function bridge(p, i) {
     const box = caseFrame(p,i);
     const stage = el("div","stage");
-    const guide = sequence(p,"Primeiro acesso · exemplo conceitual");
+    if (p.demoUrl) box.querySelector(".case-actions").prepend(link(p.demoUrl,p.demoLabel || "Baixar para Windows","btn bridge-download"));
+    const guide = sequence(p,"Simulação do mês · exemplo conceitual");
     const ledger = el("div","ledger");
     const label = el("label","","Empresa fictícia");
     const picker = el("select");
@@ -256,8 +257,39 @@
     picker.onchange = organize;
     organize();
     ledger.append(label,sheet);
-    guide.append(ledger,el("p","future",p.roadmap));
-    stage.append(guide,capture(p));
+    guide.append(ledger);
+    if (p.roadmap) guide.append(el("p","future",p.roadmap));
+    const media = el("div","bridge-media");
+    const controls = el("div","views");
+    controls.setAttribute("role","group");
+    controls.setAttribute("aria-label","Telas e demonstração do JH Bridge");
+    const views = [];
+    if (p.image) views.push(["Painel", () => capture(p)]);
+    if (p.scan?.image) views.push(["Digitalização", () => capture({title:p.title + " · digitalização", ...p.scan})]);
+    if (p.video?.src) views.push(["Vídeo", () => movie(p.video)]);
+    const screen = el("div","bridge-view");
+    screen.id = p.id + "-telas";
+    function show(index) {
+      const button = controls.children[index];
+      if (button.getAttribute("aria-pressed") === "true") return;
+      screen.querySelector("video")?.pause();
+      screen.replaceChildren(views[index][1]());
+      Array.from(controls.children).forEach(b => b.setAttribute("aria-pressed",String(b === button)));
+    }
+    views.forEach(([name],index) => {
+      const b = el("button","",name);
+      b.setAttribute("aria-controls",screen.id);
+      b.onclick = () => show(index);
+      controls.append(b);
+    });
+    if (views.length > 1) media.append(controls);
+    if (views.length) {
+      media.append(screen);
+      show(0);
+      stage.append(media,guide);
+    } else {
+      stage.append(guide);
+    }
     box.append(stage,credits(p));
   }
   function method(p,i) {

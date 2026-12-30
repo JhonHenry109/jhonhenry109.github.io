@@ -97,40 +97,61 @@ window.PORTFOLIO_PROJECTS = [
     "title": "JH Bridge",
     "category": "Gestão financeira",
     "layout": "app",
-    "summary": "Mostra quanto um pequeno negócio vendeu, gastou e teve de resultado no mês. Permite comparar períodos e simular cenários.",
-    "objective": "Ajudar pequenos negócios a entender as contas do mês e planejar os próximos passos.",
-    "description": "A partir de lançamentos, planilhas e PDFs, o aplicativo calcula indicadores e sinaliza dados que precisam de revisão. Cada empresa tem seus próprios registros no computador.",
+    "summary": "Organiza as contas de pequenos negócios. Lê fotos de recibos, compara resultados mensais e permite simular decisões.",
+    "objective": "Ajudar quem administra um pequeno negócio a conferir gastos e entender o resultado do mês.",
+    "description": "O Bridge lê o texto de uma foto no Windows e mostra a imagem ao lado da transcrição. É possível corrigir a leitura, exportar um PDF e separar valores para conferência. Só os lançamentos confirmados entram nos indicadores.",
     "technologies": [
       "Python",
       "PySide6",
-      "SQLite"
+      "SQLite",
+      "Pillow",
+      "OCR do Windows"
     ],
-    "contribution": "Defini as perguntas que o painel deveria responder, avaliei a interface e orientei a revisão dos seletores de empresa e período.",
-    "aiContribution": "A IA implementou a interface, os cálculos e a importação de documentos. Também executou os testes e preparou a distribuição para Windows.",
-    "result": "A demonstração do Mercado Oliveira permite explorar os indicadores e testar decisões com dados fictícios.",
+    "contribution": "Defini as perguntas que o painel deveria responder, orientei a revisão do layout e propus a leitura de fotos para quem recebe documentos em papel.",
+    "aiContribution": "A IA implementou a interface, as animações, os cálculos, a importação de documentos e a leitura local de fotos. Também executou os testes e preparou a distribuição para Windows.",
+    "result": "A versão 0.2.0-alpha reúne os indicadores do mês e permite consultar os textos registrados no histórico de cada negócio.",
     "image": "assets/images/jh-bridge.webp",
-    "imageAlt": "Painel do JH Bridge com faturamento, gastos e resultado mensal do Mercado Oliveira, empresa fictícia.",
+    "imageWidth": 1366,
+    "imageHeight": 820,
+    "imageAlt": "Painel do Mercado Oliveira com faturamento de R$ 4.000, gastos de R$ 3.600 e resultado estimado de R$ 400.",
+    "imageCaption": "Meu negócio · painel do Mercado Oliveira, empresa fictícia.",
+    "scan": {
+      "image": "assets/images/jh-bridge-leitura.webp",
+      "imageWidth": 1020,
+      "imageHeight": 706,
+      "imageAlt": "Recibo fictício de R$ 124,90 ao lado do texto editável reconhecido pelo Windows.",
+      "imageCaption": "Digitalizar foto · confira o texto antes de registrar o documento ou exportar o PDF."
+    },
+    "video": {
+      "src": "assets/media/jh-bridge-02.mp4",
+      "poster": "assets/images/jh-bridge.webp",
+      "width": 1280,
+      "height": 780,
+      "caption": "Do recibo ao histórico · 12 segundos, sem áudio.",
+      "transcript": "A abertura desenha a ponte. O painel apresenta as vendas e os gastos da empresa fictícia Mercado Oliveira. Em Documentos, a foto de um recibo aparece ao lado do texto reconhecido, com total de R$ 124,90. O registro passa a oferecer a opção Ver texto. Os indicadores permanecem iguais."
+    },
     "repositoryUrl": "https://github.com/JhonHenry109/JH-Bridge",
-    "version": "0.1.1-alpha",
+    "demoUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.2.0-alpha",
+    "demoLabel": "Baixar para Windows",
+    "version": "0.2.0-alpha",
     "relation": "Assim como o Diagnostics, mantém a origem dos dados visível para quem precisa tomar uma decisão.",
-    "status": "MVP para Windows",
-    "imageCaption": "Meu negócio · captura real com dados fictícios do Mercado Oliveira.",
+    "status": "Aplicativo para Windows",
     "steps": [
       [
         "Empresa",
-        "Sete perguntas opcionais ajudam a descrever o negócio. Também é possível explorar a empresa fictícia Mercado Oliveira."
+        "Escolha uma empresa fictícia para ver como o Bridge organiza as contas de um mês."
       ],
       [
         "Registros",
-        "O primeiro acesso oferece três caminhos. O usuário pode importar documentos, começar do zero ou combinar os dois."
+        "No aplicativo, você pode digitar lançamentos, importar planilhas e PDFs ou arrastar uma foto de um recibo para Documentos."
       ],
       [
         "Revisão",
-        "O painel separa os registros por empresa. Os itens sinalizados para revisão ajudam a conferir a origem de cada indicador."
+        "Confira datas e valores antes de lançar. A simulação abaixo mostra a diferença entre entradas e saídas da empresa escolhida."
       ]
     ],
-    "roadmap": "Em planejamento para a versão 0.2 estão relatórios periódicos e monitoramento de pastas autorizadas.",
-    "change": "A revisão dos seletores de empresa e período procurou deixar claro quais registros alimentam a análise. A automação de relatórios segue em planejamento.",
+    "roadmap": "A leitura de fotos funciona no aplicativo para Windows, com o reconhecimento de texto instalado. Esta simulação usa apenas dados fictícios.",
+    "change": "O painel passou a reunir cinco indicadores e os gráficos do mês. Em Documentos, é possível ler uma foto, corrigir o texto e gerar um PDF sem alterar o original.",
     "samples": [
       [
         "Oficina Horizonte",
