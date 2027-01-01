@@ -101,19 +101,25 @@ window.PORTFOLIO_PROJECTS = [
     "title": "JH Bridge",
     "category": "Gestão financeira",
     "layout": "app",
-    "summary": "Organiza as contas de pequenos negócios. Lê fotos de recibos, compara resultados mensais e permite simular decisões.",
+    "summary": "Organize as contas no Windows e acompanhe o mês no Android. O celular recebe o painel do negócio e envia fotos e documentos para conferência no computador.",
     "objective": "Ajudar quem administra um pequeno negócio a conferir gastos e entender o resultado do mês.",
-    "description": "O Bridge lê o texto de uma foto no Windows e mostra a imagem ao lado da transcrição. É possível corrigir a leitura, exportar um PDF e separar valores para conferência. Só os lançamentos confirmados entram nos indicadores.",
+    "description": "O Windows calcula os resultados e mantém a base local. Após o pareamento por QR e a confirmação dos códigos, a sincronização incremental envia apenas os blocos alterados. O Android protege a última consulta para leitura offline e guarda o destino dos documentos na fila. Só os lançamentos confirmados no PC entram nos indicadores.",
     "technologies": [
       "Python",
       "PySide6",
       "SQLite",
       "Pillow",
-      "OCR do Windows"
+      "OCR do Windows",
+      "Java",
+      "Android SDK",
+      "ZXing",
+      "TLS 1.3",
+      "Android Keystore",
+      "DPAPI"
     ],
-    "contribution": "Defini as perguntas que o painel deveria responder, orientei a revisão do layout e propus a leitura de fotos para quem recebe documentos em papel.",
-    "aiContribution": "A IA implementou a interface, as animações, os cálculos, a importação de documentos e a leitura local de fotos. Também executou os testes e preparou a distribuição para Windows.",
-    "result": "A versão 0.2.0-alpha reúne os indicadores do mês e permite consultar os textos registrados no histórico de cada negócio.",
+    "contribution": "Defini as perguntas do painel e propus a leitura de fotos, a consulta por negócio e mês no celular e a reconexão sem repetir o pareamento.",
+    "aiContribution": "A IA implementou os aplicativos, os cálculos, as animações e o canal de sincronização. Também executou os testes e preparou os pacotes para Windows e Android.",
+    "result": "Na prévia 0.3.1-alpha, 152 testes do Windows e 15 testes de interface Android passaram com dados fictícios. O teste de comunicação conferiu atualização incremental, integridade e um único recibo após dois envios do mesmo documento. A câmera em telefone físico e a VPN entre redes reais ainda precisam de validação.",
     "image": "assets/images/jh-bridge.webp",
     "imageWidth": 1366,
     "imageHeight": 820,
@@ -134,12 +140,12 @@ window.PORTFOLIO_PROJECTS = [
       "caption": "Do recibo ao histórico · 12 segundos, sem áudio.",
       "transcript": "A abertura desenha a ponte. O painel apresenta as vendas e os gastos da empresa fictícia Mercado Oliveira. Em Documentos, a foto de um recibo aparece ao lado do texto reconhecido, com total de R$ 124,90. O registro passa a oferecer a opção Ver texto. Os indicadores permanecem iguais."
     },
-    "repositoryUrl": "https://github.com/JhonHenry109/JH-Bridge",
-    "demoUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.2.0-alpha",
-    "demoLabel": "Baixar para Windows",
-    "version": "0.2.0-alpha",
+    "repositoryUrl": "https://github.com/JhonHenry109/JH-Bridge/tree/v0.3.1-alpha",
+    "demoUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/download/v0.3.1-alpha/JH-Bridge-v0.3.1-alpha-Windows-x64.zip",
+    "demoLabel": "Windows x64 · ZIP",
+    "version": "0.3.1-alpha",
     "relation": "Assim como o Diagnostics, mantém a origem dos dados visível para quem precisa tomar uma decisão.",
-    "status": "Aplicativo para Windows",
+    "status": "Prévia para Windows e Android",
     "steps": [
       [
         "Empresa",
@@ -154,8 +160,8 @@ window.PORTFOLIO_PROJECTS = [
         "Confira datas e valores antes de lançar. A simulação abaixo mostra a diferença entre entradas e saídas da empresa escolhida."
       ]
     ],
-    "roadmap": "A leitura de fotos funciona no aplicativo para Windows, com o reconhecimento de texto instalado. Esta simulação usa apenas dados fictícios.",
-    "change": "O painel passou a reunir cinco indicadores e os gráficos do mês. Em Documentos, é possível ler uma foto, corrigir o texto e gerar um PDF sem alterar o original.",
+    "roadmap": "A simulação usa dados fictícios. Para atualizar o celular, mantenha o Bridge aberto no PC. O acesso de longe exige VPN privada. O APK é assinado. O Windows pode alertar sobre editor desconhecido no executável.",
+    "change": "Agora é possível escolher o negócio e o mês no Android e trocar de empresa no PC sem perder a conexão. O envio de documentos pode ser liberado em um celular já salvo.",
     "samples": [
       [
         "Oficina Horizonte",
@@ -174,6 +180,29 @@ window.PORTFOLIO_PROJECTS = [
         "Alimentação",
         5800,
         4950
+      ]
+    ],
+    "androidUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/download/v0.3.1-alpha/JH-Bridge-v0.3.1-alpha-Android.apk",
+    "releaseUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.3.1-alpha",
+    "mobile": {
+      "image": "assets/images/jh-bridge-android-031.png",
+      "imageWidth": 720,
+      "imageHeight": 1520,
+      "imageAlt": "JH Bridge Mobile com a última cópia offline do Mercado Oliveira, seletores de negócio e mês e resultado estimado de R$ 400.",
+      "imageCaption": "Android 11 emulado · consulta offline de novembro de 2026, com dados fictícios."
+    },
+    "connection": [
+      [
+        "Windows",
+        "Calcula o painel e revisa os documentos."
+      ],
+      [
+        "Rede privada",
+        "QR no primeiro acesso. Sincronização por TLS 1.3."
+      ],
+      [
+        "Android 11+",
+        "Consulta o mês e envia arquivos de até 4 MiB."
       ]
     ]
   },

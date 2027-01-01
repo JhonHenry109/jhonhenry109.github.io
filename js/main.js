@@ -226,7 +226,10 @@
   function bridge(p, i) {
     const box = caseFrame(p,i);
     const stage = el("div","stage");
-    if (p.demoUrl) box.querySelector(".case-actions").prepend(link(p.demoUrl,p.demoLabel || "Baixar para Windows","btn bridge-download"));
+    const actions = box.querySelector(".case-actions");
+    if (p.releaseUrl) actions.prepend(link(p.releaseUrl,"GitHub Releases"));
+    if (p.androidUrl) actions.prepend(link(p.androidUrl,"Android 11+ · APK","btn bridge-download"));
+    if (p.demoUrl) actions.prepend(link(p.demoUrl,p.demoLabel || "Baixar para Windows","btn bridge-download"));
     const guide = sequence(p,"Simulação do mês · exemplo conceitual");
     const ledger = el("div","ledger");
     const label = el("label","","Empresa fictícia");
@@ -266,6 +269,11 @@
     controls.setAttribute("aria-label","Telas e demonstração do JH Bridge");
     const views = [];
     if (p.image) views.push(["Painel", () => capture(p)]);
+    if (p.mobile?.image) views.push(["Android", () => {
+      const figure = capture({title:p.title + " · Android", ...p.mobile});
+      figure.classList.add("phone-view");
+      return figure;
+    }]);
     if (p.scan?.image) views.push(["Digitalização", () => capture({title:p.title + " · digitalização", ...p.scan})]);
     if (p.video?.src) views.push(["Vídeo", () => movie(p.video)]);
     const screen = el("div","bridge-view");
@@ -291,7 +299,19 @@
     } else {
       stage.append(guide);
     }
-    box.append(stage,credits(p));
+    box.append(stage);
+    const route = list(p.connection).filter(item => Array.isArray(item) && item[0] && item[1]);
+    if (route.length) {
+      const flow = el("ol","bridge-flow");
+      flow.setAttribute("aria-label","Como o Bridge conecta os aparelhos");
+      for (const [label, detail] of route) {
+        const part = el("li");
+        part.append(el("strong","",label),el("span","",detail));
+        flow.append(part);
+      }
+      box.append(flow);
+    }
+    box.append(credits(p));
   }
   function method(p,i) {
     const box = caseFrame(p,i);
