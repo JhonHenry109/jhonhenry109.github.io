@@ -313,12 +313,12 @@ window.PORTFOLIO_PROJECTS = [
     "links": [
       {
         "label": "Explorar em 3D",
-        "href": "https://jhonhenry109.github.io/jh-core/",
+        "href": "https://jhonhenry109.github.io/",
         "primary": true
       },
       {
         "label": "Ver sem 3D",
-        "href": "https://jhonhenry109.github.io/jh-core/#/direto"
+        "href": "https://jhonhenry109.github.io/#/direto"
       }
     ]
   },

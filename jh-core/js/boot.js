@@ -11,7 +11,7 @@ function parseHash() {
   const parts = raw.split('/').filter(Boolean);
   if (parts[0] === 'direto') {
     const sect = parts[1] || 'sobre';
-    return { view: 'direto', section: sect };
+    return { view: 'direto', section: sect, project: sect === 'projetos' ? parts[2] : null };
   }
   if (parts[0] === 'maquina') {
     const comp = parts[1] || null;
@@ -23,6 +23,7 @@ function parseHash() {
 
 function setView(view) {
   state.view = view;
+  $('#btn-quality').hidden = view !== 'maquina' || !state.ready;
   const palco = $('#palco');
   const direto = $('#direto');
   palco.hidden = view !== 'maquina';
@@ -40,7 +41,7 @@ function setView(view) {
 function webglSupport() {
   try {
     const c = document.createElement('canvas');
-    const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+    const gl = c.getContext('webgl2');
     if (!gl) return false;
     const ext = gl.getExtension('WEBGL_lose_context');
     if (ext) ext.loseContext();
@@ -56,6 +57,7 @@ function showFallback(title, text) {
   fb.hidden = false;
   $('#carregando').hidden = true;
   $('#hero').hidden = true;
+  $('.controls').hidden = true;
 }
 
 function showLoading(text) {
@@ -78,29 +80,41 @@ function applyRoute(route, fromHash) {
     setView('direto');
     window.JHCUI.renderDirect();
     const explicit = (location.hash.match(/^#\/direto\/(.+)$/) || [])[1];
-    const el = explicit ? document.getElementById('sec-' + route.section) : null;
+    const project = route.project && document.getElementById('projeto-' + route.project);
+    if (project && project.hidden) {
+      $$('#sec-projetos .filter[data-value="all"]').forEach(button => button.click());
+    }
+    const el = project && !project.hidden ? project : (explicit ? document.getElementById('sec-' + route.section) : null);
+    $$('.nav a').forEach(a => {
+      const current = a.dataset.nav === (explicit ? route.section : 'direto');
+      if (current) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
     if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76), behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
-    const h1 = document.getElementById('direct-title');
-    if (h1 && fromHash) h1.focus({ preventScroll: true });
+    const heading = el ? el.querySelector('h2, h3') : document.getElementById('direct-title');
+    if (heading && fromHash) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
     return;
   }
   setView('maquina');
   if (!webglSupport()) {
-    showFallback('WebGL indisponível neste dispositivo', 'O navegador não oferece WebGL. Todo o conteúdo continua disponível no modo direto, sem carregar o modelo 3D.');
+    showFallback('WebGL indisponível neste dispositivo', 'O navegador não oferece WebGL 2. Todo o conteúdo continua disponível no modo direto, sem carregar o modelo 3D.');
     return;
   }
   if (!state.started) {
     state.started = true;
     showLoading('Preparando a cena 3D…');
-    import('./app.js').then(mod => {
+    import('./app.js?v=20270101').then(mod => {
       state.machine = mod;
       return mod.init({
         canvas: $('#cena'),
         onReady: () => {
           state.ready = true;
           $('#carregando').hidden = true;
-          $('#btn-quality').hidden = false;
+          $('#btn-quality').hidden = state.view !== 'maquina';
           setHint('Arraste para orbitar · role para zoom · clique em um componente');
           if (state.pending) {
             const p = state.pending; state.pending = null;
@@ -176,6 +190,15 @@ window.JHCRouter = {
 };
 
 function wireUI() {
+  // Um segundo clique na mesma seção deve voltar a ela após a rolagem.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#/direto"]');
+    if (!link || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    if (link.hash === location.hash) {
+      e.preventDefault();
+      applyRoute(parseHash(), true);
+    }
+  });
   const machine = () => (state.ready ? state.machine : null);
   $('#btn-explorar').addEventListener('click', () => {
     $('#hero').hidden = true;
@@ -211,8 +234,16 @@ function wireUI() {
 }
 
 function init() {
-  if (!C) {
-    document.body.insertAdjacentHTML('afterbegin', '<p role="alert">Falha ao carregar os dados do portfólio.</p>');
+  // Mantém os favoritos antigos e as âncoras compartilhadas antes da troca.
+  const classic = document.querySelector('.classic-link').href;
+  if (/^#(?:inicio|projetos|jh-[a-z-]+|portfolio-profissional|projeto-45|calculadora-web|futuros|sobre|competencias|formacao|estudos|contato)$/.test(location.hash)) {
+    location.replace(classic + location.hash);
+    return;
+  }
+  if (!C || !window.JHCUI) {
+    $('#palco').hidden = false;
+    showFallback('Não foi possível abrir o portfólio interativo', 'Use o site clássico para ver os projetos, os certificados e o contato.');
+    $('#fallback .primary').hidden = true;
     return;
   }
   wireUI();

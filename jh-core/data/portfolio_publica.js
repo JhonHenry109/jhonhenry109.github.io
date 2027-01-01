@@ -8,8 +8,8 @@ window.JHC_CONTENT = {
   "name": "JH CORE",
   "subtitle": "A maquina por tras da mente",
   "language": "pt-BR",
-  "verifiedAt": "2026-12-31",
-  "notice": "Revisao P2-R em area isolada. Nao substitui a versao publica em https://jhonhenry109.github.io/."
+  "verifiedAt": "2027-01-01",
+  "notice": "JH CORE é o portfólio principal de João Victor. A versão clássica funciona sem a cena 3D."
  },
  "profile": {
   "name": "João Victor Silva de Lima",
@@ -160,7 +160,7 @@ window.JHC_CONTENT = {
    "facts": [
     {
      "label": "Projetos",
-     "value": "Aplicativos, metodologia, web, audiovisual e este protótipo"
+     "value": "Aplicativos, metodologia, web, audiovisual e o JH CORE"
     },
     {
      "label": "Estado",
@@ -211,7 +211,7 @@ window.JHC_CONTENT = {
       {
        "name": "JavaScript",
        "level": "Conhecimento básico",
-       "note": "Praticado no portfólio, na Calculadora Web e neste protótipo."
+       "note": "Praticado no portfólio, na Calculadora Web e no JH CORE."
       },
       {
        "name": "Git e GitHub",
@@ -439,11 +439,11 @@ window.JHC_CONTENT = {
     },
     {
      "heading": "Formação complementar",
-     "body": "Bootcamp Bradesco — GenAI, Dados & Cyber, plataforma DIO · Em andamento, conforme último registro disponível. Conclusão não confirmada."
+     "body": "Bootcamp Bradesco — GenAI, Dados & Cyber · DIO · Em andamento."
     },
     {
-     "heading": "Certificações e cursos introdutórios",
-     "body": "Certificados existentes: Fundamentos da IA Moderna; Fundamentos de LLMs; Engenharia de prompts. Instituição, data e arquivos originais não foram localizados nesta revisão; nomes registrados como fornecidos, sem equivalência a certificação profissional avançada."
+     "heading": "Certificados",
+     "body": "4 cursos concluídos · 5 horas certificadas em junho de 2026."
     },
     {
      "heading": "ISBET — Formação profissional",
@@ -471,36 +471,50 @@ window.JHC_CONTENT = {
      "items": [
       {
        "title": "Bootcamp Bradesco — GenAI, Dados & Cyber",
-       "institution": "DIO (plataforma)",
-       "period": "—",
-       "status": "Em andamento (conclusão não confirmada)",
-       "note": "Conforme último registro disponível."
+       "institution": "DIO",
+       "status": "Em andamento",
+       "note": "4 cursos concluídos · 5 horas certificadas em junho de 2026."
       }
      ]
     },
     {
-     "group": "Certificações e cursos introdutórios",
+     "group": "Certificados do Bootcamp Bradesco",
      "items": [
       {
-       "title": "Fundamentos da IA Moderna",
-       "institution": "A confirmar",
-       "period": "A confirmar",
-       "status": "Certificado existente",
-       "note": "Consultar arquivo original para instituição e data."
+       "title": "Boas vindas ao Bootcamp Bradesco - GenAI, Dados & Cyber",
+       "institution": "DIO · Bootcamp Bradesco",
+       "period": "11/06/2026",
+       "hours": "1 h",
+       "pdfUrl": "assets/certificados/boas-vindas.pdf",
+       "thumbnail": "assets/certificados/boas-vindas.jpg",
+       "status": "Concluído"
       },
       {
-       "title": "Fundamentos de LLMs",
-       "institution": "A confirmar",
-       "period": "A confirmar",
-       "status": "Certificado existente",
-       "note": "Consultar arquivo original para instituição e data."
+       "title": "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
+       "institution": "DIO · Bootcamp Bradesco",
+       "period": "11/06/2026",
+       "hours": "2 h",
+       "pdfUrl": "assets/certificados/ia-moderna.pdf",
+       "thumbnail": "assets/certificados/ia-moderna.jpg",
+       "status": "Concluído"
       },
       {
-       "title": "Engenharia de prompts",
-       "institution": "A confirmar",
-       "period": "A confirmar",
-       "status": "Certificado existente",
-       "note": "Consultar arquivo original para instituição e data."
+       "title": "Fundamentos de Modelos de Linguagem de Grande Escala",
+       "institution": "DIO · Bootcamp Bradesco",
+       "period": "14/06/2026",
+       "hours": "1 h",
+       "pdfUrl": "assets/certificados/modelos-de-linguagem.pdf",
+       "thumbnail": "assets/certificados/modelos-de-linguagem.jpg",
+       "status": "Concluído"
+      },
+      {
+       "title": "Introdução à Engenharia de Prompts",
+       "institution": "DIO · Bootcamp Bradesco",
+       "period": "16/06/2026",
+       "hours": "1 h",
+       "pdfUrl": "assets/certificados/engenharia-de-prompts.pdf",
+       "thumbnail": "assets/certificados/engenharia-de-prompts.jpg",
+       "status": "Concluído"
       }
      ]
     },
@@ -569,15 +583,11 @@ window.JHC_CONTENT = {
    "facts": [
     {
      "label": "Documentos públicos",
-     "value": "Nenhum PDF publicado até o momento"
+     "value": "4 certificados em PDF · DIO e Bradesco"
     },
     {
      "label": "ISBET",
      "value": "Jovem Aprendiz — Arco Varejo · 09/06/2025 a 27/08/2026 · 348 h aprovadas de 432 h registradas · 15 disciplinas"
-    },
-    {
-     "label": "Fonte única para U03",
-     "value": "Biblioteca estruturada em components.ssd.library"
     }
    ]
   },
@@ -603,7 +613,7 @@ window.JHC_CONTENT = {
     },
     {
      "heading": "Aplicações concretas",
-     "body": "Software: JH Diagnostics, JH Studio e JH Bridge. Modelagem e animação: Projeto 45 e laboratórios de animação. Web: portfólio público e este próprio protótipo JH CORE, cujo relatório P2 registra evidências, correções e limites."
+     "body": "Software: JH Diagnostics, JH Studio e JH Bridge. Modelagem e animação: Projeto 45 e laboratórios de animação. Web: JH CORE e versão clássica do portfólio."
     }
    ],
    "method": {
@@ -741,8 +751,8 @@ window.JHC_CONTENT = {
    "summary": "Como os projetos são avaliados: testes automatizados, auditoria de segurança, medição de desempenho, análise de regressões e documentação de falhas.",
    "sections": [
     {
-     "heading": "JH CORE (este protótipo, P2)",
-     "body": "O protótipo foi testado no Edge em seis larguras de tela, com navegação por teclado e acesso direto ao conteúdo sem carregar a cena 3D."
+     "heading": "JH CORE",
+     "body": "A versão principal oferece navegação 3D e acesso direto ao conteúdo. A versão clássica funciona sem carregar o modelo."
     },
     {
      "heading": "JH Diagnostics",
@@ -750,7 +760,7 @@ window.JHC_CONTENT = {
     },
     {
      "heading": "JH Bridge",
-     "body": "Leitura local de documentos sem envio ao servidor; downloads com SHA-256; 12 categorias de revisão financeira; documento de segurança e privacidade. A versão 0.3.0-alpha (Connect e mobile) está em validação local, sem release pública nova."
+     "body": "Leitura local de documentos sem envio ao servidor; downloads com SHA-256; 12 categorias de revisão financeira; documento de segurança e privacidade. A versão 0.3.1-alpha inclui o JH Bridge Mobile para Android e a conexão com o Windows."
     },
     {
      "heading": "Portfólio público (medições anteriores)",
@@ -948,22 +958,28 @@ window.JHC_CONTENT = {
    "id": "jh-bridge",
    "title": "JH Bridge",
    "category": "Gestão financeira",
-   "status": "Aplicativo para Windows · Connect em validação local",
-   "version": "0.2.0-alpha (público); 0.3.0-alpha em validação",
-   "summary": "Organiza as contas de pequenos negócios, lê fotos de recibos, compara meses e simula decisões.",
+   "status": "Prévia para Windows e Android",
+   "version": "0.3.1-alpha",
+   "summary": "No Windows, organize as contas do negócio e confira recibos. Com o JH Bridge Mobile, consulte no Android o painel do computador por empresa e por mês.",
    "objective": "Ajudar quem administra um pequeno negócio a conferir gastos e entender o resultado do mês.",
-   "description": "O Bridge lê texto de fotos no Windows, mostra a imagem ao lado da transcrição, permite corrigir, exportar PDF e separar valores. Só lançamentos confirmados entram nos indicadores. A versão 0.3.0-alpha, em validação local, acrescenta o Bridge Connect (pareamento por QR de uso único, escopo por empresa, revogação, cópia offline da última leitura) e o JH Bridge Mobile para Android 11 ou superior.",
+   "description": "O Windows calcula os resultados e mantém a base local. Após o pareamento por QR e a confirmação dos códigos, a sincronização incremental envia apenas os blocos alterados. O Android protege a última consulta para leitura offline e guarda o destino dos documentos na fila. Só os lançamentos confirmados no PC entram nos indicadores.",
    "problem": "Dificuldade de pequenos negócios em organizar documentos e informações financeiras, acompanhar receitas e despesas e compreender indicadores empresariais.",
    "context": "Negócios que recebem documentos em papel e precisam de respostas simples sobre vendas, gastos, caixa e metas.",
    "hypothesis": "Se os lançamentos confirmados alimentarem indicadores explicáveis, com fórmula e origem, o gestor entende a situação e testa decisões com mais segurança.",
    "solution": "Aplicação de gestão empresarial local com organização financeira, leitura de documentos, indicadores e apoio à decisão.",
-   "development": "Painel Windows com visão de negócio, dinheiro, documentos, revisões, metas, cenários, plano e ajuda. Em validação local: Connect no Windows com escolha de interface e JH Bridge Mobile (Android 11+).",
+   "development": "O aplicativo para Windows lê recibos e organiza as contas. O Bridge Connect envia ao Android os dados dos negócios autorizados e recebe documentos para revisão no PC.",
    "technologies": [
     "Python",
     "PySide6",
     "SQLite",
     "Pillow",
-    "OCR do Windows"
+    "OCR do Windows",
+    "Java",
+    "Android SDK",
+    "ZXing",
+    "TLS 1.3",
+    "Android Keystore",
+    "DPAPI"
    ],
    "verifiedTechnologies": [
     "Python",
@@ -971,18 +987,35 @@ window.JHC_CONTENT = {
     "SQLite",
     "Pillow",
     "OCR do Windows",
-    "Android (Kotlin/Java, manifesto local)"
+    "Java",
+    "Android SDK",
+    "ZXing",
+    "TLS 1.3",
+    "Android Keystore",
+    "DPAPI"
    ],
-   "contribution": "Defini as perguntas que o painel deveria responder, orientei a revisão do layout e propus a leitura de fotos para quem recebe documentos em papel.",
-   "aiContribution": "A IA implementou a interface, animações, cálculos, importação de documentos e leitura local de fotos; também executou testes e preparou a distribuição Windows.",
-   "result": "Versão 0.2.0-alpha pública para Windows x64. Versão 0.3.0-alpha com Connect e mobile em validação local.",
-   "tests": "Ensaios de integração do JH Bridge.",
-   "currentState": "0.2.0-alpha pública no GitHub Releases. 0.3.0-alpha em validação local, sem release pública nova.",
-   "limitations": "0.3.0-alpha: sem servidor público, sem túnel automático, sem distribuição na Play Store; PC deve permanecer aberto; validações físicas e entre redes pendentes; executáveis Windows sem assinatura Authenticode.",
-   "github": "https://github.com/JhonHenry109/JH-Bridge",
-   "download": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.2.0-alpha",
-   "roadmap": "Concluir validações físicas do Connect/mobile antes de qualquer anúncio de nova versão.",
-   "note": "Não confundir JH Bridge com JH Nexus (conceito provisório de orquestração de agentes).",
+   "contribution": "Defini as perguntas do painel e propus a leitura de fotos, a consulta por negócio e mês no celular e a reconexão sem repetir o pareamento.",
+   "aiContribution": "A IA implementou os aplicativos, os cálculos, as animações e o canal de sincronização. Também executou os testes e preparou os pacotes para Windows e Android.",
+   "result": "O celular mostra faturamento, despesas e resultado do mês. A última consulta fica disponível mesmo sem conexão. Fotos e arquivos enviados pelo Android aguardam revisão no computador.",
+   "tests": "Na prévia 0.3.1-alpha, 152 testes do Windows e 15 testes de interface Android passaram com dados fictícios. No emulador Android 11, o celular leu um QR de teste, mudou de negócio e mês, guardou um documento offline e recebeu um único recibo após reconectar. A revogação bloqueou a próxima consulta. A câmera em telefone físico e a VPN entre redes reais ainda precisam de validação.",
+   "currentState": "A prévia 0.3.1-alpha está disponível para Windows x64 e Android 11 ou superior.",
+   "limitations": "O computador precisa estar com o JH Bridge aberto para sincronizar. Fora da rede local, é preciso configurar uma VPN privada. O Windows pode exibir um aviso de editor desconhecido.",
+   "github": "https://github.com/JhonHenry109/JH-Bridge/tree/v0.3.1-alpha",
+   "download": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.3.1-alpha",
+   "roadmap": "Validar a câmera em um celular físico e a conexão por VPN entre redes diferentes.",
+   "mobile": {
+    "image": "assets/images/jh-bridge-android-031.png",
+    "imageWidth": 600,
+    "imageHeight": 1120,
+    "imageAlt": "JH Bridge Mobile sincronizado com o PC, seletores de negócio e mês e resultado de R$ 400,01 no Mercado Oliveira.",
+    "imageCaption": "Android 11 emulado · a venda ajustada em um centavo no PC atualizou o resultado de novembro no celular. Empresa fictícia.",
+    "steps": [
+     "No computador, abra o JH Bridge e escolha “Conectar celular”.",
+     "No Android, leia o QR Code e confira o código nos dois aparelhos. O PC guarda o vínculo para os próximos acessos.",
+     "Escolha a empresa e o mês. Com permissão, envie fotos de recibos e documentos para revisão no PC."
+    ],
+    "note": "Sem conexão, você ainda pode ler a última consulta. Para atualizar, mantenha o JH Bridge aberto no PC e use a mesma rede privada ou uma VPN."
+   },
    "image": "assets/images/jh-bridge.webp",
    "imageAlt": "Painel do Mercado Oliveira com faturamento de R$ 4.000, gastos de R$ 3.600 e resultado estimado de R$ 400.",
    "imageCaption": "Meu negócio · painel do Mercado Oliveira, empresa fictícia.",
@@ -994,17 +1027,27 @@ window.JHC_CONTENT = {
    },
    "links": [
     {
-     "label": "Repositório no GitHub",
-     "href": "https://github.com/JhonHenry109/JH-Bridge",
-     "kind": "repo"
+     "label": "Windows x64 · ZIP",
+     "href": "https://github.com/JhonHenry109/JH-Bridge/releases/download/v0.3.1-alpha/JH-Bridge-v0.3.1-alpha-Windows-x64.zip",
+     "kind": "release"
     },
     {
-     "label": "Baixar para Windows (v0.2.0-alpha)",
-     "href": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.2.0-alpha",
+     "label": "Android 11+ · APK",
+     "href": "https://github.com/JhonHenry109/JH-Bridge/releases/download/v0.3.1-alpha/JH-Bridge-v0.3.1-alpha-Android.apk",
      "kind": "release"
+    },
+    {
+     "label": "Notas da versão",
+     "href": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.3.1-alpha",
+     "kind": "release"
+    },
+    {
+     "label": "Código no GitHub",
+     "href": "https://github.com/JhonHenry109/JH-Bridge/tree/v0.3.1-alpha",
+     "kind": "repo"
     }
    ],
-   "state": "Em validação local"
+   "state": "Disponível no GitHub Releases"
   },
   {
    "id": "jh-inventory",
@@ -1044,7 +1087,7 @@ window.JHC_CONTENT = {
    "objective": "Apresentar a trajetória profissional de João Victor Silva de Lima por meio da arquitetura de um computador, com navegação espacial e modo direto acessível.",
    "description": "Cada uma das oito peças abre uma seção. Você pode girar o componente, aproximar a câmera e acompanhar a remontagem. O modo direto reúne o mesmo conteúdo em uma página sem 3D.",
    "problem": "Portfólios convencionais podem limitar a exploração dos projetos e apresentar informações de maneira pouco diferenciada.",
-   "context": "Uma segunda forma de explorar o portfólio de João Victor.",
+   "context": "Página principal do portfólio de João Victor.",
    "hypothesis": "Se a máquina for o próprio sistema de navegação, cada componente pode representar uma dimensão da trajetória sem perder acessibilidade.",
    "solution": "Experiência 3D interativa com oito destinos, abertura, vista explodida, foco, galeria de projetos e modo direto em HTML independente do 3D.",
    "development": "A cena foi montada no Blender e exportada em três níveis de detalhe para o Three.js. A câmera acompanha a extração e o retorno de cada peça.",
@@ -1078,7 +1121,7 @@ window.JHC_CONTENT = {
    "links": [
     {
      "label": "Abrir o gabinete",
-     "href": "https://jhonhenry109.github.io/jh-core/#/maquina",
+     "href": "https://jhonhenry109.github.io/#/maquina",
      "kind": "demo"
     }
    ],
@@ -1257,7 +1300,7 @@ window.JHC_CONTENT = {
   },
   {
    "id": "portfolio-profissional",
-   "title": "Portfólio profissional",
+   "title": "Portfólio clássico",
    "category": "Desenvolvimento web e documentação",
    "status": "Publicado no GitHub Pages",
    "year": "2026",
@@ -1286,13 +1329,13 @@ window.JHC_CONTENT = {
    ],
    "contribution": "Definição do objetivo e do conteúdo, fornecimento das informações profissionais e dos projetos, seleção da prévia e avaliação das entregas.",
    "aiContribution": "Planejamento da estrutura e direção visual, implementação, documentação e testes no navegador.",
-   "result": "Página única responsiva publicada em https://jhonhenry109.github.io/.",
+   "result": "Versão leve do portfólio disponível sem carregar a cena 3D.",
    "tests": "Interface verificada em seis larguras no Microsoft Edge.",
-   "currentState": "Publicado; inalterado durante o JH CORE.",
+   "currentState": "Disponível como alternativa ao JH CORE.",
    "limitations": "Métricas são do portfólio anterior, não do JH CORE.",
    "github": "https://github.com/JhonHenry109/jhonhenry109.github.io",
    "download": "",
-   "roadmap": "Manter a versão atual até a decisão humana sobre o JH CORE.",
+   "roadmap": "Manter os projetos e os certificados atualizados nas duas versões.",
    "image": "assets/images/portfolio-preview.webp",
    "imageAlt": "Versão anterior do portfólio com monograma JV e quadro de apresentação.",
    "imageCaption": "Versão anterior à reconstrução com a metodologia JH.",
@@ -1303,8 +1346,8 @@ window.JHC_CONTENT = {
    ],
    "links": [
     {
-     "label": "Versão pública",
-     "href": "https://jhonhenry109.github.io/",
+     "label": "Abrir site clássico",
+     "href": "https://jhonhenry109.github.io/classico.html",
      "kind": "demo"
     },
     {
@@ -1329,33 +1372,53 @@ window.JHC_CONTENT = {
    "id": "bootcamp-genai-dados-cyber",
    "title": "Bootcamp Bradesco — GenAI, Dados & Cyber",
    "type": "Formação complementar",
-   "institution": "DIO (plataforma)",
+   "institution": "DIO",
    "status": "Em andamento",
-   "description": "Conclusão não confirmada; conforme último registro disponível."
+   "description": "4 cursos concluídos · 5 horas certificadas em junho de 2026."
   },
   {
-   "id": "fundamentos-ia-moderna",
-   "title": "Fundamentos da IA Moderna",
-   "type": "Curso introdutório",
-   "institution": "A confirmar",
-   "status": "Certificado existente",
-   "description": "Instituição e data a confirmar nos arquivos originais. Não equivale a certificação profissional avançada."
+   "id": "boas-vindas",
+   "title": "Boas vindas ao Bootcamp Bradesco - GenAI, Dados & Cyber",
+   "type": "Curso",
+   "institution": "DIO · Bootcamp Bradesco",
+   "status": "Concluído",
+   "date": "11/06/2026",
+   "hours": "1 h",
+   "pdfUrl": "assets/certificados/boas-vindas.pdf",
+   "thumbnail": "assets/certificados/boas-vindas.jpg"
   },
   {
-   "id": "fundamentos-llms",
-   "title": "Fundamentos de LLMs",
-   "type": "Curso introdutório",
-   "institution": "A confirmar",
-   "status": "Certificado existente",
-   "description": "Instituição e data a confirmar nos arquivos originais. Não equivale a certificação profissional avançada."
+   "id": "ia-moderna",
+   "title": "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
+   "type": "Curso",
+   "institution": "DIO · Bootcamp Bradesco",
+   "status": "Concluído",
+   "date": "11/06/2026",
+   "hours": "2 h",
+   "pdfUrl": "assets/certificados/ia-moderna.pdf",
+   "thumbnail": "assets/certificados/ia-moderna.jpg"
+  },
+  {
+   "id": "modelos-de-linguagem",
+   "title": "Fundamentos de Modelos de Linguagem de Grande Escala",
+   "type": "Curso",
+   "institution": "DIO · Bootcamp Bradesco",
+   "status": "Concluído",
+   "date": "14/06/2026",
+   "hours": "1 h",
+   "pdfUrl": "assets/certificados/modelos-de-linguagem.pdf",
+   "thumbnail": "assets/certificados/modelos-de-linguagem.jpg"
   },
   {
    "id": "engenharia-de-prompts",
-   "title": "Engenharia de prompts",
-   "type": "Curso introdutório",
-   "institution": "A confirmar",
-   "status": "Certificado existente",
-   "description": "Instituição e data a confirmar nos arquivos originais. Não equivale a certificação profissional avançada."
+   "title": "Introdução à Engenharia de Prompts",
+   "type": "Curso",
+   "institution": "DIO · Bootcamp Bradesco",
+   "status": "Concluído",
+   "date": "16/06/2026",
+   "hours": "1 h",
+   "pdfUrl": "assets/certificados/engenharia-de-prompts.pdf",
+   "thumbnail": "assets/certificados/engenharia-de-prompts.jpg"
   },
   {
    "id": "isbet-jovem-aprendiz-arco-varejo",

@@ -348,7 +348,13 @@
     if (cert.description) item.append(el("p","",cert.description));
     if (list(cert.skills).length) item.append(el("p","skills-line","Competências: " + list(cert.skills).join(" · ")));
     if (cert.image) item.append(capture({ ...cert, imageCaption:cert.imageAlt }));
-    if (cert.pdfUrl) item.append(link(cert.pdfUrl,"Certificado (PDF)"));
+    if (cert.pdfUrl) {
+      const pdf = link(cert.pdfUrl,"Abrir certificado (PDF)");
+      pdf.setAttribute("aria-label", cert.title + " (PDF em nova aba)");
+      pdf.target = "_blank";
+      pdf.rel = "noopener noreferrer";
+      item.append(pdf);
+    }
     if (cert.verificationUrl) item.append(link(cert.verificationUrl,"Verificar certificado"));
     $("certificates-list").append(item);
   }

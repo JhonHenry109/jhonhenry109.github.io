@@ -31,19 +31,51 @@ window.PORTFOLIO_CERTIFICATES = [
       "Graduação em andamento. É a base da minha formação em programação, matemática, sistemas e engenharia."
   },
   {
-    id: "bootcamp-tecnologia-dio-bradesco",
-    title: "Bootcamp de Tecnologia",
-    type: "Formação complementar",
-    institution: "DIO + Bradesco",
-    status: "Em andamento",
-    description: "Conclusão ainda não confirmada."
+    "id": "bootcamp-genai-dados-cyber",
+    "title": "Bootcamp Bradesco — GenAI, Dados & Cyber",
+    "type": "Formação complementar",
+    "institution": "DIO",
+    "status": "Em andamento",
+    "description": "4 cursos concluídos · 5 horas certificadas em junho de 2026."
   },
   {
-    id: "engenharia-de-prompts",
-    title: "Certificação inicial em Engenharia de Prompts",
-    type: "Certificação",
-    status: "Nível inicial",
-    description:
-      "Certificação inicial na área de engenharia de prompts. Instituição, data e documentos serão adicionados quando confirmados."
+    "id": "boas-vindas",
+    "title": "Boas vindas ao Bootcamp Bradesco - GenAI, Dados & Cyber",
+    "type": "Curso",
+    "institution": "DIO · Bootcamp Bradesco",
+    "status": "Concluído",
+    "date": "11/06/2026",
+    "hours": "1 h",
+    "pdfUrl": "assets/certificados/boas-vindas.pdf"
+  },
+  {
+    "id": "ia-moderna",
+    "title": "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
+    "type": "Curso",
+    "institution": "DIO · Bootcamp Bradesco",
+    "status": "Concluído",
+    "date": "11/06/2026",
+    "hours": "2 h",
+    "pdfUrl": "assets/certificados/ia-moderna.pdf"
+  },
+  {
+    "id": "modelos-de-linguagem",
+    "title": "Fundamentos de Modelos de Linguagem de Grande Escala",
+    "type": "Curso",
+    "institution": "DIO · Bootcamp Bradesco",
+    "status": "Concluído",
+    "date": "14/06/2026",
+    "hours": "1 h",
+    "pdfUrl": "assets/certificados/modelos-de-linguagem.pdf"
+  },
+  {
+    "id": "engenharia-de-prompts",
+    "title": "Introdução à Engenharia de Prompts",
+    "type": "Curso",
+    "institution": "DIO · Bootcamp Bradesco",
+    "status": "Concluído",
+    "date": "16/06/2026",
+    "hours": "1 h",
+    "pdfUrl": "assets/certificados/engenharia-de-prompts.pdf"
   }
 ];

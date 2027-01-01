@@ -33,12 +33,12 @@
   var PROJECT_STATE = {
     'jh-diagnostics': { group: 'disponivel', note: 'Aplicativo local 1.5.1 com release pública para Windows.' },
     'jh-studio': { group: 'disponivel', note: 'Código-fonte público no GitHub; ainda sem instalador público.' },
-    'jh-bridge': { group: 'desenvolvimento', note: '0.2.0-alpha pública; 0.3.0-alpha em validação local, sem release nova.' },
-    'jh-core': { group: 'prototipo', note: 'Protótipo em desenvolvimento nesta área isolada (P2-R).' },
+    'jh-bridge': { group: 'disponivel', note: 'O Android usa os dados autorizados no computador.' },
+    'jh-core': { group: 'disponivel', note: 'Portfólio principal com versão clássica e modo direto.' },
     'jh-universal-production': { group: 'experimental', note: 'Metodologia autoral experimental, em evolução; casos iniciais simulados.' },
     'projetos-audiovisuais': { group: 'experimental', note: 'Projeto 45 publicado; 46 e 47 experimentais; 48 não localizado.' },
     'calculadora-web': { group: 'disponivel', note: 'Demonstração online publicada no Netlify.' },
-    'portfolio-profissional': { group: 'disponivel', note: 'Publicado no GitHub Pages; inalterado durante o JH CORE.' },
+    'portfolio-profissional': { group: 'disponivel', note: 'Versão leve do portfólio, disponível sem 3D.' },
     'jh-inventory': { group: 'planejamento', note: 'Proposta em planejamento; sem implementação comprovada.' }
   };
   var PROJECT_ORDER = ['jh-diagnostics', 'jh-studio', 'jh-bridge', 'jh-core', 'jh-universal-production', 'projetos-audiovisuais', 'calculadora-web', 'portfolio-profissional', 'jh-inventory'];
@@ -55,12 +55,17 @@
   var PROJECT_ALIASES = ['JH Diagnostics', 'JH Studio', 'JH Bridge', 'JH Inventory', 'JH CORE', 'JH Universal Production', 'Calculadora Web', 'Projeto 45', 'portfólio', 'Portfólio'];
 
   /* ---------- helpers ---------- */
+  // O início e o endereço /jh-core/ compartilham o mesmo diretório de mídia.
+  var resourceBase = new URL('../', document.currentScript.src);
   function h(tag, attrs, children) {
     var el = document.createElement(tag);
     if (attrs) {
       Object.keys(attrs).forEach(function (k) {
         var v = attrs[k];
         if (v === null || v === undefined || v === false) { return; }
+        if ((k === 'src' || k === 'href' || k === 'poster') && typeof v === 'string' && v.indexOf('assets/') === 0) {
+          v = new URL(v, resourceBase).href;
+        }
         if (k === 'className') { el.className = v; }
         else if (k === 'text') { el.textContent = v; }
         else if (k === 'href') { el.setAttribute('href', v); }
@@ -250,7 +255,7 @@
     var isPanel = opts.mode === 'panel';
     var art = h('article', {
       className: 'case' + (opts.cls ? ' ' + opts.cls : '') + (PROJECT_FEATURED.indexOf(p.id) !== -1 ? ' is-featured' : ''),
-      id: opts.cls ? ('projeto-' + p.id) : null,
+      id: opts.cls ? ((isPanel ? 'painel-' : 'projeto-') + p.id) : null,
       'data-project': p.id, 'data-state': st.group, 'data-cat': ct.key
     });
 
@@ -273,6 +278,23 @@
       fig.appendChild(img);
       if (p.imageCaption) { fig.appendChild(h('figcaption', { className: 'note', text: p.imageCaption })); }
       art.appendChild(fig);
+    }
+
+    if (p.mobile && p.mobile.image && Array.isArray(p.mobile.steps)) {
+      var phone = p.mobile;
+      art.appendChild(h('section', { className: 'bridge-mobile' }, [
+        h('div', {}, [
+          h('p', { className: 'mobile-eyebrow', text: 'JH Bridge Mobile · Android 11+' }),
+          h('h4', { text: 'O painel do computador no celular' }),
+          h('ol', {}, phone.steps.map(function (step) { return h('li', { text: step }); })),
+          h('p', { className: 'note', text: phone.note })
+        ]),
+        h('a', { href: phone.image, target: '_blank', rel: 'noopener noreferrer',
+          'aria-label': 'Ampliar a tela do JH Bridge Mobile em nova aba' }, [
+          h('img', { src: phone.image, alt: phone.imageAlt, loading: 'lazy', width: phone.imageWidth, height: phone.imageHeight }),
+          h('span', { text: 'Ampliar tela ↗' })
+        ])
+      ]));
     }
 
     /* Campos visiveis na primeira camada */
@@ -429,7 +451,7 @@
     if (mode === 'panel') { return gpuPanel(comp, opts); }
     var wrap = h('div', { className: 'gpu-wrap' });
     wrap.appendChild(gpuDirect(comp));
-    wrap.appendChild(h('p', { className: 'note', text: 'JH CORE e o portfólio público fazem parte do mesmo percurso: o portfólio é a versão publicada anterior e o JH CORE é o estudo de caso em desenvolvimento que o sucede. Não são sistemas independentes.' }));
+    wrap.appendChild(h('p', { className: 'note', text: 'O JH CORE é a página principal. O site clássico permite consultar os projetos sem carregar a cena 3D.' }));
     return wrap;
   }
 
@@ -494,8 +516,23 @@
     var lib = comp.library || [];
     lib.forEach(function (grp) {
       var g = h('section', { className: 'lib-group' });
+      if (grp.items.some(function (it) { return !!(it.pdfUrl && it.thumbnail); })) { g.classList.add('credentials'); }
       g.appendChild(h('h3', { className: 'lib-title', text: grp.group }));
       grp.items.forEach(function (it) {
+        if (it.pdfUrl && it.thumbnail) {
+          g.appendChild(h('a', {
+            className: 'credential', href: it.pdfUrl, target: '_blank', rel: 'noopener noreferrer',
+            'aria-label': [it.title, it.period, it.hours, 'Abrir certificado em PDF em nova aba'].filter(Boolean).join(' · ')
+          }, [
+            h('img', { src: it.thumbnail, alt: '', loading: 'lazy', width: 580, height: 410 }),
+            h('div', {}, [
+              h('p', { className: 'cred-meta', text: [it.institution && it.institution.split(' · ')[0], it.period, it.hours].filter(Boolean).join(' · ') }),
+              h('h4', { text: it.title }),
+              h('span', { text: 'Abrir PDF ↗' })
+            ])
+          ]));
+          return;
+        }
         var isIsbet = !!(it.hoursRegistered || it.hoursApproved || it.subjectsApproved);
         var card = h('article', { className: 'lib-item' + (isIsbet ? ' lib-isbet' : '') });
         card.appendChild(h('h4', { className: 'lib-name', text: it.title }));
@@ -504,6 +541,9 @@
         if (it.period && it.period !== '—') { metaBits.push(it.period); }
         if (metaBits.length) { card.appendChild(h('p', { className: 'lib-meta', text: metaBits.join(' · ') })); }
         card.appendChild(h('p', { className: 'lib-status', text: it.status }));
+        if (it.pdfUrl) {
+          card.appendChild(h('a', { href: it.pdfUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir PDF ↗' }));
+        }
         if (isIsbet) {
           var stats = h('dl', { className: 'lib-stats' }, [
             h('div', {}, [h('dt', { text: 'Horas registradas' }), h('dd', { text: it.hoursRegistered + ' h' })]),
@@ -529,7 +569,6 @@
       wrap.appendChild(g);
     });
     if (!compact) {
-      wrap.appendChild(h('p', { className: 'note', text: 'Nenhum certificado em PDF é publicado enquanto instituição, data e autorização não são confirmadas. As 432 horas do ISBET são registradas, não integralmente aprovadas.' }));
       wrap.appendChild(factsList(comp.facts));
     }
     return wrap;
@@ -703,10 +742,10 @@
     var yt = wrap.lastChild;
     yt.appendChild(extLink('youtube.com/@Jhonhenry557', C.contact.youtube));
     wrap.appendChild(h('p', { text: C.contact.note }));
-    wrap.appendChild(h('p', { className: 'note', text: 'Privacidade: não há telefone, endereço, documentos, credenciais ou dados familiares nesta página.' }));
+    wrap.appendChild(h('p', { className: 'note', text: 'Use os canais acima para contato profissional.' }));
     if (!compact) {
-      wrap.appendChild(h('h3', { text: 'Versão pública anterior' }));
-      wrap.appendChild(h('p', {}, ['O portfólio publicado continua em ', extLink('jhonhenry109.github.io', C.contact.site), '. Este protótipo P2-R vive em área isolada e não substitui a versão pública.']));
+      wrap.appendChild(h('h3', { text: 'Site clássico' }));
+      wrap.appendChild(h('p', {}, [h('a', { href: document.querySelector('.classic-link').href, text: 'Abrir a versão leve do portfólio' })]));
       wrap.appendChild(factsList(comp.facts));
     }
     return wrap;

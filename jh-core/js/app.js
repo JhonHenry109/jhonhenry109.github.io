@@ -11,8 +11,8 @@ const SELECTABLE = ['cpu', 'gpu', 'ram', 'ssd', 'mobo', 'psu', 'cool', 'io'];
 const ROOT_TOKEN = { CASE: 'case', PANEL: 'panel', MOBO: 'mobo', CPU: 'cpu', COOL: 'cool', GPU: 'gpu', RAM: 'ram', SSD: 'ssd', PSU: 'psu', IO: 'io', CABOS: 'cabos', CABOPCIE: 'cabopcie' };
 const NAME_TOKEN = { JHC_CASE_: 'case', JHC_PANEL_: 'panel', JHC_MOBO_: 'mobo', JHC_CPU_: 'cpu', JHC_COOL_: 'cool', JHC_GPU_: 'gpu', JHC_RAM_: 'ram', JHC_SSD_: 'ssd', JHC_PSU_: 'psu', JHC_IO_: 'io', JHC_CABOS_: 'cabos', JHC_CABOPCIE_: 'cabopcie' };
 const LABEL_WORDS = { cpu: 'CPU', gpu: 'GPU', ram: 'RAM', ssd: 'Armazenamento', mobo: 'Placa-mãe', psu: 'Fonte', cool: 'Refrigeração', io: 'Interfaces de rede' };
-const MODEL_URL = 'assets/jh-core-v6.glb';
-const META_URL = 'data/machine_v6.json';
+const MODEL_URL = new URL('../assets/jh-core-v6.glb', import.meta.url).href;
+const META_URL = new URL('../data/machine_v6.json', import.meta.url).href;
 const OVERVIEW_DIR = new THREE.Vector3(0.90, 0.46, 0.80);
 const EXPLODED_DIR = new THREE.Vector3(1.0, 0.55, 0.85);
 const INTERIOR_POS = new THREE.Vector3(0.78, 0.40, 0.26);
@@ -1082,9 +1082,8 @@ function doReturn(after) {
 function lodUrl(level) {
   const m = meta && meta.lod;
   if (!m) return null;
-  if (level === 0) return m.high;
-  if (level === 1) return m.mid;
-  return m.low;
+  const file = level === 0 ? m.high : level === 1 ? m.mid : m.low;
+  return file ? new URL('../' + file, import.meta.url).href : null;
 }
 function applyPendingLOD() {
   const lvl = S.lod.pending;
