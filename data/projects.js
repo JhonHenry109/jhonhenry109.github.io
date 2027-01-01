@@ -119,7 +119,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "contribution": "Defini as perguntas do painel e propus a leitura de fotos, a consulta por negócio e mês no celular e a reconexão sem repetir o pareamento.",
     "aiContribution": "A IA implementou os aplicativos, os cálculos, as animações e o canal de sincronização. Também executou os testes e preparou os pacotes para Windows e Android.",
-    "result": "Na prévia 0.3.1-alpha, 152 testes do Windows e 15 testes de interface Android passaram com dados fictícios. O teste de comunicação conferiu atualização incremental, integridade e um único recibo após dois envios do mesmo documento. A câmera em telefone físico e a VPN entre redes reais ainda precisam de validação.",
+    "result": "Na prévia 0.3.1-alpha, 152 testes do Windows e 15 testes de interface Android passaram com dados fictícios. No emulador Android 11, o celular leu um QR de teste, mudou de negócio e mês, guardou um documento offline e recebeu um único recibo após reconectar. A revogação bloqueou a próxima consulta. A câmera em telefone físico e a VPN entre redes reais ainda precisam de validação.",
     "image": "assets/images/jh-bridge.webp",
     "imageWidth": 1366,
     "imageHeight": 820,
@@ -186,10 +186,10 @@ window.PORTFOLIO_PROJECTS = [
     "releaseUrl": "https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.3.1-alpha",
     "mobile": {
       "image": "assets/images/jh-bridge-android-031.png",
-      "imageWidth": 720,
-      "imageHeight": 1520,
-      "imageAlt": "JH Bridge Mobile com a última cópia offline do Mercado Oliveira, seletores de negócio e mês e resultado estimado de R$ 400.",
-      "imageCaption": "Android 11 emulado · consulta offline de novembro de 2026, com dados fictícios."
+      "imageWidth": 600,
+      "imageHeight": 1120,
+      "imageAlt": "JH Bridge Mobile sincronizado com o PC, seletores de negócio e mês e resultado de R$ 400,01 no Mercado Oliveira.",
+      "imageCaption": "Android 11 emulado · a venda ajustada em um centavo no PC atualizou o resultado de novembro no celular. Empresa fictícia."
     },
     "connection": [
       [
