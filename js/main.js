@@ -379,7 +379,8 @@
     box.append(grid);
     if ([p.objective,p.description,p.contribution,p.aiContribution,p.technologies,p.result].some(x=>list(x).length)) box.append(credits(p));
     item.append(box);
-    root.append(item);
+    if (p.layout === "showcase") root.prepend(item);
+    else root.append(item);
   }
   function journal() {
     const block = el("section","chapter");

@@ -236,6 +236,12 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:760px){.skills div {grid-template-columns:1fr;gap:12px}.skills dd:last-child{text-align:left;grid-row:2;font-size:.84rem}}
 
 /* Projetos de origem e registro das decisões */
+#jh-core {background:linear-gradient(115deg,#171412,var(--bg) 65%)}
+#jh-core .extra {grid-template-columns:.83fr 1.17fr}
+#jh-core .extra .btn {background:var(--accent);color:var(--ink);border-color:transparent;margin-right:18px}
+#jh-core .extra .btn:hover {background:#ff844f}
+#jh-core .zoom {border:1px solid var(--rule)}
+@media(max-width:860px){#jh-core .extra{grid-template-columns:1fr;gap:22px}}
 .other {padding-block:clamp(50px,6vw,92px);border-bottom:0;border-top:1px solid var(--rule)}
 .other + .other {border-top:0;padding-top:0}
 .extra {display:grid;grid-template-columns:1.16fr .84fr;align-items:center;gap:var(--gap)}

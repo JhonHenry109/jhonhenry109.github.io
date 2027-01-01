@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JH CORE — A máquina por trás da mente</title>
+  <meta name="description" content="Protótipo JH CORE: computador 3D interativo que representa a trajetória profissional de João Victor Silva de Lima. Formação, projetos, habilidades, cursos, metodologia, motivação, qualidade e contato.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+  <script defer src="data/portfolio_publica.js"></script>
+  <script defer src="js/direct.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="#/maquina" aria-label="JH CORE, início">
+      <span class="brand-mark" aria-hidden="true">JH</span><span class="brand-text">CORE</span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#/maquina" data-nav="maquina">Máquina</a>
+      <a href="#/direto" data-nav="direto">Modo direto</a>
+      <a href="#/direto/projetos" data-nav="projetos">Projetos</a>
+      <a href="#/direto/contato" data-nav="contato">Contato</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="ghost" id="btn-quality" hidden aria-pressed="false" title="Alternar qualidade gráfica">Qualidade: alta</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================= PALCO 3D ================= -->
+    <section id="palco" aria-labelledby="hero-title" hidden>
+      <div class="stage" id="stage">
+        <canvas id="cena" aria-label="Computador JH 3D interativo. Use os botões de componentes para selecionar sem o mouse." role="img"></canvas>
+        <div id="carregando" class="loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="carregando-texto">Carregando a máquina…</span>
+        </div>
+        <div id="hero" class="hero">
+          <p class="kicker">JH CORE · portfólio interativo</p>
+          <h1 id="hero-title">João Victor Silva de Lima</h1>
+          <p class="hero-role">Estudante de Engenharia da Computação | Automação com IA e integração de sistemas</p>
+          <p class="hero-lead"><strong>A máquina por trás da mente.</strong> Um computador de identidade JH que abre, se desmonta e revela formação, projetos, habilidades, cursos, método, motivação, qualidade e contato.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" id="btn-explorar">Explorar a máquina</button>
+            <a class="btn" href="#/direto">Modo direto (sem 3D)</a>
+          </div>
+          <p class="hero-contact">
+            <a href="https://www.linkedin.com/in/jo%C3%A3o-victor-silva-de-lima-b97a163a4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de João Victor Silva de Lima (abre em nova aba)">LinkedIn</a><span aria-hidden="true">·</span><a href="https://github.com/JhonHenry109" target="_blank" rel="noopener noreferrer" aria-label="GitHub de João Victor (abre em nova aba)">GitHub</a><span aria-hidden="true">·</span><a href="mailto:joaovictorsdlinformatica@gmail.com">E-mail profissional</a>
+          </p>
+        </div>
+        <div class="controls" role="group" aria-label="Controles da máquina">
+          <label class="comp-picker" for="comp-select">
+            <span class="comp-picker-label">Componente</span>
+            <select id="comp-select" aria-label="Selecionar componente para inspecionar">
+              <option value="">Máquina inteira</option>
+              <option value="cpu">CPU — Formação e experiência</option>
+              <option value="gpu">GPU — Projetos</option>
+              <option value="ram">RAM — Habilidades</option>
+              <option value="ssd">Armazenamento — Cursos, certificados e inglês</option>
+              <option value="mobo">Placa-mãe — JH Universal Production</option>
+              <option value="psu">Fonte — Motivação e objetivos</option>
+              <option value="cool">Refrigeração — Qualidade e otimização</option>
+              <option value="io">Interfaces de rede — Contato</option>
+            </select>
+          </label>
+          <button type="button" class="ctrl" id="btn-panel" aria-pressed="false">Abrir gabinete</button>
+          <button type="button" class="ctrl" id="btn-explode" aria-pressed="false">Vista explodida</button>
+          <button type="button" class="ctrl" id="btn-mount">Remontar</button>
+          <button type="button" class="ctrl" id="btn-back" hidden>Voltar à visão geral</button>
+        </div>
+        <div class="hint" id="hint" role="status" aria-live="polite"></div>
+        <div id="fallback" class="fallback" hidden role="alert">
+          <h2 id="fallback-title">A cena 3D não pôde ser exibida</h2>
+          <p id="fallback-text">Este dispositivo não oferece WebGL ou o modelo 3D não carregou. Todo o conteúdo continua disponível no modo direto.</p>
+          <a class="btn primary" href="#/direto">Abrir o modo direto</a>
+        </div>
+      </div>
+      <aside id="painel" class="panel" aria-live="polite" aria-label="Conteúdo do componente selecionado" hidden></aside>
+    </section>
+
+    <!-- ================= MODO DIRETO ================= -->
+    <section id="direto" aria-label="Modo direto" hidden>
+      <div class="direct-head">
+        <p class="kicker">Modo direto · HTML sem 3D</p>
+        <h1 tabindex="-1" id="direct-title">Portfólio de João Victor Silva de Lima</h1>
+        <p class="lead"><strong>Estudante de Engenharia da Computação | Automação com IA e integração de sistemas.</strong> Todo o conteúdo profissional em HTML acessível, sem depender de WebGL, canvas ou do modelo 3D. Use o índice abaixo ou a navegação do navegador.</p>
+        <nav class="toc" aria-label="Índice do modo direto">
+          <a href="#/direto/sobre">Sobre</a>
+          <a href="#/direto/formacao">Formação e experiência</a>
+          <a href="#/direto/projetos">Projetos</a>
+          <a href="#/direto/habilidades">Habilidades</a>
+          <a href="#/direto/cursos">Cursos e certificados</a>
+          <a href="#/direto/metodologia">Metodologia e qualidade</a>
+          <a href="#/direto/contato">Contato</a>
+        </nav>
+      </div>
+      <div id="direct-body" class="direct-body"></div>
+    </section>
+
+    <noscript>
+      <div class="noscript">
+        <h1>João Victor Silva de Lima</h1>
+        <p>Estudante de Engenharia da Computação (UNIVESP) e autodidata. O JavaScript está desativado; este resumo estático mantém os dados essenciais e os canais confirmados.</p>
+        <h2>Projetos</h2>
+        <ul>
+          <li><a href="https://github.com/JhonHenry109/Projeto-JH-Diagnostics/releases/tag/v1.5.1">JH Diagnostics 1.5.1 para Windows</a> — diagnóstico de PCs.</li>
+          <li><a href="https://github.com/JhonHenry109/Projeto-JH-Studio">JH Studio</a> — organização de produções audiovisuais.</li>
+          <li><a href="https://github.com/JhonHenry109/JH-Bridge/releases/tag/v0.2.0-alpha">JH Bridge 0.2.0-alpha</a> — gestão financeira para pequenos negócios.</li>
+          <li><a href="https://www.youtube.com/watch?v=gzEhOUfF0Qo">Projeto 45 — documentário no YouTube</a>.</li>
+          <li><a href="https://65ada633447215bd424434fc--fascinating-pothos-b5d854.netlify.app/">Calculadora Web</a>.</li>
+          <li><a href="https://jhonhenry109.github.io/">Portfólio público</a>.</li>
+        </ul>
+        <h2>Formação</h2>
+        <p>Engenharia da Computação (UNIVESP, em andamento); Bootcamp de Tecnologia DIO + Bradesco (em andamento, conclusão não confirmada); Certificação inicial em Engenharia de Prompts. Inglês em estudo (nível intermediário inicial, nível 1).</p>
+        <h2>Contato</h2>
+        <p>E-mail: <a href="mailto:joaovictorsdlinformatica@gmail.com">joaovictorsdlinformatica@gmail.com</a> · <a href="https://github.com/JhonHenry109">GitHub</a> · <a href="https://www.youtube.com/@Jhonhenry557">YouTube</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 João Victor Silva de Lima · JH CORE. Sem cookies, telemetria ou serviços externos.</p>
+  </footer>
+
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

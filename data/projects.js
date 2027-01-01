@@ -257,6 +257,43 @@ window.PORTFOLIO_PROJECTS = [
     "roadmap": "Quero refinar os critérios, testar quais conhecimentos se transferem entre áreas e ferramentas de IA e melhorar as auditorias. Comparações controladas poderão mostrar onde o método reduz inconsistências e o que vale preservar."
   },
   {
+    "id": "jh-core",
+    "title": "JH CORE",
+    "category": "Portfólio interativo",
+    "status": "Versão 6",
+    "layout": "showcase",
+    "featured": false,
+    "summary": "Abra o gabinete e escolha uma peça para conhecer meu trabalho. O processador mostra minha formação e a placa de vídeo abre a galeria de projetos.",
+    "objective": "Dar ao visitante a liberdade de explorar minha trajetória a partir de um computador em 3D.",
+    "description": [
+      "Cada uma das oito peças abre uma seção. Você pode girar o componente, aproximar a câmera e acompanhar a remontagem. O modo direto reúne o mesmo conteúdo em uma página sem 3D."
+    ],
+    "contribution": "Criei o conceito, defini o que cada peça representa e dirigi a identidade visual, os movimentos e a experiência de navegação.",
+    "aiContribution": "Freebuff e Codex apoiaram a modelagem no Blender, a programação da interface, a animação das peças e os testes.",
+    "technologies": [
+      "Three.js",
+      "Blender",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "image": "assets/images/jh-core.webp",
+    "imageAlt": "Tela inicial do JH CORE com a apresentação de João Victor à esquerda e o gabinete 3D em grafite e laranja à direita.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "links": [
+      {
+        "label": "Explorar em 3D",
+        "href": "https://jhonhenry109.github.io/jh-core/",
+        "primary": true
+      },
+      {
+        "label": "Ver sem 3D",
+        "href": "https://jhonhenry109.github.io/jh-core/#/direto"
+      }
+    ]
+  },
+  {
     "id": "projeto-45",
     "title": "Projeto 45 — Automação audiovisual assistida por IA",
     "category": "Audiovisual e automação",
